@@ -574,44 +574,53 @@ app.get('/', (c) => {
 /* テキストオーバーレイ: 動画左下エリアに配置 */
 .hero-text-overlay {
   position: absolute;
-  left: 7%; bottom: 18%;
+  left: 7%; bottom: 16%;
   z-index: 2;
   pointer-events: none;
   animation: heroFadeIn 1.2s ease 0.4s both;
 }
 @keyframes heroFadeIn {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .hero-sub {
   font-family: var(--font-en);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--orange);
-  letter-spacing: 0.05em;
-  margin-bottom: 18px;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
   display: block;
 }
 .hero-main {
   font-family: 'Noto Serif JP', serif;
-  font-size: clamp(32px, 4.5vw, 58px);
+  font-size: clamp(42px, 6vw, 76px);
   font-weight: 700;
-  color: #1a1a1a;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: 0.04em;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   display: block;
 }
-.hero-main em {
-  font-style: normal;
-  color: var(--orange);
+/* 「人の人生を」行: 濃いオレンジグラデーション */
+.hero-main-line1 {
+  display: block;
+  background: linear-gradient(135deg, #e07020 0%, #c85010 50%, #a03800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+/* 「担える会社へ。」行: 濃い黒 */
+.hero-main-line2 {
+  display: block;
+  color: #1a1a1a;
+  -webkit-text-fill-color: #1a1a1a;
 }
 .hero-tag {
   font-family: var(--font-en);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
-  color: #999;
-  letter-spacing: 0.08em;
+  color: #888;
+  letter-spacing: 0.1em;
   display: block;
 }
 .hero-scroll-hint {
@@ -718,15 +727,15 @@ app.get('/', (c) => {
 }
 @media (max-width: 600px) {
 @media (max-width: 990px) {
-  .hero-text-overlay { left: 5%; bottom: 14%; }
-  .hero-main { font-size: clamp(26px, 5.5vw, 40px); }
-  .hero-sub { font-size: 10px; margin-bottom: 14px; }
+  .hero-text-overlay { left: 5%; bottom: 12%; }
+  .hero-main { font-size: clamp(34px, 6vw, 56px); }
+  .hero-sub { font-size: 11px; margin-bottom: 16px; }
 }
 @media (max-width: 600px) {
-  .hero-text-overlay { left: 5%; bottom: 12%; }
-  .hero-main { font-size: 26px; }
-  .hero-sub { font-size: 9px; }
-  .hero-tag { font-size: 9px; }
+  .hero-text-overlay { left: 5%; bottom: 10%; }
+  .hero-main { font-size: 30px; }
+  .hero-sub { font-size: 10px; }
+  .hero-tag { font-size: 10px; }
 }
   .about-inner, .recruit-inner, .company-inner { padding: 0 24px; }
   .service-inner { padding: 0 24px; }
@@ -747,7 +756,10 @@ ${commonHeader('home')}
   <!-- テキストオーバーレイ -->
   <div class="hero-text-overlay">
     <span class="hero-sub">―empowering people .empowering business.</span>
-    <span class="hero-main">人の人生を<br />担える会社へ。</span>
+    <span class="hero-main">
+      <span class="hero-main-line1">人の人生を</span>
+      <span class="hero-main-line2">担える会社へ。</span>
+    </span>
     <span class="hero-tag">―reve inc .corporate site</span>
   </div>
   <div class="hero-scroll-hint">
