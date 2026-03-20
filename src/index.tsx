@@ -747,7 +747,7 @@ app.get('/', (c) => {
 .recruit-title { font-family: var(--font-serif); font-size: 36px; font-weight: 400; color: var(--gray-dk); line-height: 1.3; margin-bottom: 16px; letter-spacing: 0.04em; }
 .recruit-line { width: 36px; height: 2px; background: var(--orange); border-radius: 2px; margin-bottom: 28px; }
 .recruit-desc { font-size: 15px; color: var(--gray-md); line-height: 2; margin-bottom: 36px; }
-.recruit-image { width: 100%; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; background: var(--border); }
+.recruit-image { width: 100%; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; background: transparent; }
 .recruit-image img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── CTA ── */
@@ -977,7 +977,7 @@ ${commonHeader('home')}
     </div>
     <div class="reveal">
       <div class="recruit-image">
-        <img src="${HERO_BG}" alt="採用情報" loading="lazy" />
+        <img src="/static/recruit-photo.png" alt="採用情報" loading="lazy" />
       </div>
     </div>
   </div>
