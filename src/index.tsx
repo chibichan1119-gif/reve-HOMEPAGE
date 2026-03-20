@@ -157,12 +157,13 @@ ul { list-style: none; }
 .form-success { display: none; text-align: center; padding: 48px; }
 .form-success.show { display: block; }
 .page-hero {
-  background: var(--black); padding: 140px 40px 80px;
+  background: linear-gradient(135deg, #1a0a00 0%, #3d1800 45%, #6b2e00 75%, #c85010 100%);
+  padding: 140px 40px 80px;
   text-align: center; position: relative; overflow: hidden;
 }
 .page-hero::before {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 60% 40%, rgba(229,126,63,0.15) 0%, transparent 60%);
+  background: radial-gradient(ellipse at 65% 40%, rgba(229,126,63,0.2) 0%, transparent 55%);
 }
 .page-hero-en { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--orange); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 16px; position: relative; }
 .page-hero-title { font-family: var(--font-serif); font-size: 42px; font-weight: 400; color: var(--white); line-height: 1.3; position: relative; }
@@ -216,9 +217,10 @@ ul { list-style: none; }
 .flow-step-circle { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: var(--white); font-family: var(--font-en); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 1; }
 .flow-step-body h5 { font-size: 15px; font-weight: 600; color: var(--gray-dk); margin-bottom: 6px; margin-top: 8px; }
 .flow-step-body p { font-size: 13px; color: var(--gray-lt); line-height: 1.75; }
-.svc-cta { background: var(--black); border-radius: 16px; padding: 64px 48px; text-align: center; margin-top: 80px; }
-.svc-cta h3 { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--white); margin-bottom: 16px; line-height: 1.5; }
-.svc-cta p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 36px; line-height: 1.9; }
+.svc-cta { background: linear-gradient(135deg, #1a0a00 0%, #3d1800 40%, #6b2e00 70%, #e57e3f 100%); border-radius: 16px; padding: 64px 48px; text-align: center; margin-top: 80px; position: relative; overflow: hidden; }
+.svc-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(229,126,63,0.25) 0%, transparent 60%); pointer-events: none; }
+.svc-cta h3 { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--white); margin-bottom: 16px; line-height: 1.5; position: relative; }
+.svc-cta p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 36px; line-height: 1.9; position: relative; }
 .other-services { background: var(--cream); padding: 80px 0; }
 .other-services h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 400; color: var(--gray-dk); text-align: center; margin-bottom: 48px; }
 .other-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -1576,7 +1578,7 @@ ${commonHeader('service')}
         些細なことでも構いません。まずはお気軽にお問い合わせください。<br />
         担当者より2〜3営業日以内にご連絡いたします。
       </p>
-      <a href="/contact" class="btn-orange">お問い合わせフォームへ　→</a>
+      <a href="/contact" class="btn-cta">お問い合わせフォームへ　→</a>
     </div>
 
   </div>
