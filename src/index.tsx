@@ -571,20 +571,62 @@ app.get('/', (c) => {
   object-position: center center;
   display: block;
 }
-/* 動画は白背景・テキスト入りなのでオーバーレイなし */
+/* テキストオーバーレイ: 動画左下エリアに配置 */
+.hero-text-overlay {
+  position: absolute;
+  left: 7%; bottom: 18%;
+  z-index: 2;
+  pointer-events: none;
+  animation: heroFadeIn 1.2s ease 0.4s both;
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-sub {
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--orange);
+  letter-spacing: 0.05em;
+  margin-bottom: 18px;
+  display: block;
+}
+.hero-main {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(32px, 4.5vw, 58px);
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+  display: block;
+}
+.hero-main em {
+  font-style: normal;
+  color: var(--orange);
+}
+.hero-tag {
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 400;
+  color: #999;
+  letter-spacing: 0.08em;
+  display: block;
+}
 .hero-scroll-hint {
   position: absolute;
-  bottom: 36px; left: 50%; transform: translateX(-50%);
+  bottom: 28px; left: 50%; transform: translateX(-50%);
   z-index: 2;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
 }
 .hero-scroll-hint span {
-  font-family: var(--font-en); font-size: 10px; font-weight: 600;
-  letter-spacing: 0.2em; color: rgba(0,0,0,0.35); text-transform: uppercase;
+  font-family: var(--font-en); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.25em; color: rgba(0,0,0,0.3); text-transform: uppercase;
 }
 .hero-scroll-arrow {
-  width: 1px; height: 40px;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+  width: 1px; height: 36px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.25), transparent);
   animation: scrollArrow 1.8s ease infinite;
 }
 @keyframes scrollArrow {
@@ -675,7 +717,17 @@ app.get('/', (c) => {
   .service-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .hero { height: 100vh; min-height: 400px; }
+@media (max-width: 990px) {
+  .hero-text-overlay { left: 5%; bottom: 14%; }
+  .hero-main { font-size: clamp(26px, 5.5vw, 40px); }
+  .hero-sub { font-size: 10px; margin-bottom: 14px; }
+}
+@media (max-width: 600px) {
+  .hero-text-overlay { left: 5%; bottom: 12%; }
+  .hero-main { font-size: 26px; }
+  .hero-sub { font-size: 9px; }
+  .hero-tag { font-size: 9px; }
+}
   .about-inner, .recruit-inner, .company-inner { padding: 0 24px; }
   .service-inner { padding: 0 24px; }
   .strengths { padding: 48px 24px 16px; }
@@ -691,6 +743,12 @@ ${commonHeader('home')}
     <video class="hero-video" autoplay muted loop playsinline preload="auto">
       <source src="/static/reve-top.mp4" type="video/mp4" />
     </video>
+  </div>
+  <!-- テキストオーバーレイ -->
+  <div class="hero-text-overlay">
+    <span class="hero-sub">―empowering people .empowering business.</span>
+    <span class="hero-main">人の人生を<br />担える会社へ。</span>
+    <span class="hero-tag">―reve inc .corporate site</span>
   </div>
   <div class="hero-scroll-hint">
     <span>Scroll</span>
