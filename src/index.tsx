@@ -130,15 +130,16 @@ ul { list-style: none; }
 /* Logo */
 .header-logo {
   display: flex; align-items: center;
-  width: 162px; height: 89px;
+  width: 140px; height: 60px;
   flex-shrink: 0;
 }
 .header-logo img {
   width: 100%; height: 100%;
   object-fit: contain;
+  object-position: left center;
 }
 .header-logo-svg {
-  width: 162px; height: 89px;
+  width: 140px; height: 60px;
 }
 
 /* Nav pill */
@@ -866,6 +867,21 @@ ul { list-style: none; }
   gap: 56px;
 }
 
+/* Footer logo */
+.footer-logo-wrap {
+  display: inline-block;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 4px;
+}
+.footer-logo-img {
+  width: 120px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .footer-brand-tagline {
   font-family: var(--font-serif);
   font-size: 16px;
@@ -873,7 +889,7 @@ ul { list-style: none; }
   color: var(--white);
   line-height: 1.6;
   margin-bottom: 16px;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 .footer-brand-name {
   font-family: var(--font-en);
@@ -970,24 +986,7 @@ ul { list-style: none; }
 <header class="header" id="header">
   <!-- Logo -->
   <a href="/" class="header-logo" aria-label="株式会社れーゔ トップへ">
-    <svg class="header-logo-svg" viewBox="0 0 162 89" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="lgLogo" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#e57e3f"/>
-          <stop offset="100%" stop-color="#b86437"/>
-        </linearGradient>
-      </defs>
-      <!-- 人型シンボル: 左 -->
-      <circle cx="54" cy="30" r="10" fill="url(#lgLogo)"/>
-      <path d="M34 64c0-11 9-20 20-20s20 9 20 20" stroke="url(#lgLogo)" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <!-- 人型シンボル: 右 -->
-      <circle cx="108" cy="30" r="10" fill="url(#lgLogo)" opacity="0.8"/>
-      <path d="M88 64c0-11 9-20 20-20s20 9 20 20" stroke="url(#lgLogo)" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8"/>
-      <!-- 繋がり -->
-      <path d="M54 63 Q81 73 108 63" stroke="url(#lgLogo)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.45"/>
-      <!-- RÊVE text -->
-      <text x="81" y="83" font-family="'Poppins', sans-serif" font-size="14" font-weight="700" fill="#e57e3f" text-anchor="middle" letter-spacing="4">RÊVE</text>
-    </svg>
+    <img src="/static/logo.jpg" alt="株式会社れーゔ" />
   </a>
 
   <!-- Desktop nav -->
@@ -1475,20 +1474,9 @@ ul { list-style: none; }
     <div class="footer-grid">
       <!-- Brand -->
       <div>
-        <svg width="80" height="44" viewBox="0 0 162 89" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="lgF" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e57e3f"/>
-              <stop offset="100%" stop-color="#b86437"/>
-            </linearGradient>
-          </defs>
-          <circle cx="54" cy="30" r="10" fill="url(#lgF)"/>
-          <path d="M34 64c0-11 9-20 20-20s20 9 20 20" stroke="url(#lgF)" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <circle cx="108" cy="30" r="10" fill="url(#lgF)" opacity="0.8"/>
-          <path d="M88 64c0-11 9-20 20-20s20 9 20 20" stroke="url(#lgF)" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8"/>
-          <path d="M54 63 Q81 73 108 63" stroke="url(#lgF)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.45"/>
-          <text x="81" y="83" font-family="'Poppins', sans-serif" font-size="14" font-weight="700" fill="#e57e3f" text-anchor="middle" letter-spacing="4">RÊVE</text>
-        </svg>
+        <div class="footer-logo-wrap">
+          <img src="/static/logo.jpg" alt="株式会社れーゔ" class="footer-logo-img" />
+        </div>
         <p class="footer-brand-tagline">人の人生を担える会社へ</p>
         <p class="footer-brand-name">株式会社れーゔ</p>
         <address class="footer-addr">
