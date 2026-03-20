@@ -852,7 +852,7 @@ ${commonHeader('home')}
       <!-- 01 解体 -->
       <div class="svc-card reveal">
         <div class="svc-card-img">
-          <div class="svc-card-img-inner" style="background-color:#f0ebe4;">
+          <div class="svc-card-img-inner">
             <img src="/static/logo-business.png" alt="解体事業" class="svc-logo-img" />
           </div>
         </div>
@@ -866,7 +866,7 @@ ${commonHeader('home')}
       <!-- 02 イベント -->
       <div class="svc-card reveal">
         <div class="svc-card-img">
-          <div class="svc-card-img-inner" style="background-color:#e8eff5;">
+          <div class="svc-card-img-inner">
             <img src="/static/logo-business.png" alt="イベント事業" class="svc-logo-img" />
           </div>
         </div>
@@ -880,7 +880,7 @@ ${commonHeader('home')}
       <!-- 03 BPO -->
       <div class="svc-card reveal">
         <div class="svc-card-img">
-          <div class="svc-card-img-inner" style="background-color:#f0edf5;">
+          <div class="svc-card-img-inner">
             <img src="/static/logo-business.png" alt="アウトソーシング事業" class="svc-logo-img" />
           </div>
         </div>
@@ -894,7 +894,7 @@ ${commonHeader('home')}
       <!-- 04 SES -->
       <div class="svc-card reveal">
         <div class="svc-card-img">
-          <div class="svc-card-img-inner" style="background-color:#eaf4ee;">
+          <div class="svc-card-img-inner">
             <img src="/static/logo-business.png" alt="SES事業" class="svc-logo-img" />
           </div>
         </div>
