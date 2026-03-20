@@ -83,32 +83,31 @@ ul { list-style: none; }
   background: var(--white);
   box-shadow: 0 1px 0 var(--border);
 }
-.header-logo { display: flex; align-items: center; width: 120px; height: 48px; flex-shrink: 0; position: relative; }
-.header-logo img { width: 100%; height: 100%; object-fit: contain; object-position: left center; transition: opacity 0.3s ease; }
-/* 白背景時は黒ロゴのみ表示 */
-.header .logo-white { opacity: 0; position: absolute; top: 0; left: 0; }
-.header .logo-black { opacity: 1; }
+/* ロゴ: 679x408px 横長のため幅を広めに確保 */
+.header-logo { display: flex; align-items: center; width: 150px; height: 50px; flex-shrink: 0; }
+.header-logo img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
 .header-nav-wrap {
-  background: var(--cream); border-radius: 40px; padding: 0 16px; height: 52px;
+  background: var(--cream); border-radius: 40px; padding: 0 20px; height: 52px;
   display: flex; align-items: center;
 }
-.nav-list { display: flex; align-items: center; gap: 0; }
+.nav-list { display: flex; align-items: center; gap: 4px; }
 .nav-link {
-  display: block; font-family: var(--font-sans); font-size: 12.5px; color: var(--gray-dk);
-  padding: 4px 9px; border-radius: 6px; transition: background var(--trans), color var(--trans); line-height: 1.75;
-  white-space: nowrap;
+  display: block; font-family: var(--font-sans); font-size: 13px; color: var(--gray-dk);
+  padding: 6px 12px; border-radius: 6px;
+  transition: background var(--trans), color var(--trans);
+  line-height: 1.6; white-space: nowrap; letter-spacing: 0.02em;
 }
-.header.scrolled .nav-link, .header.solid .nav-link { color: var(--gray-dk); }
 .nav-link:hover { background: var(--border); }
 .nav-link.active { color: var(--orange); font-weight: 600; }
 .nav-contact {
-  display: inline-flex; align-items: center; gap: 5px;
+  display: inline-flex; align-items: center; gap: 6px;
   background: var(--orange); border-radius: 40px;
-  padding: 9px 18px; color: var(--white); font-family: var(--font-sans); font-size: 12px; font-weight: 500;
-  margin-left: 10px; transition: background var(--trans); white-space: nowrap;
+  padding: 10px 20px; color: var(--white);
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  margin-left: 12px; transition: background var(--trans); white-space: nowrap;
 }
 .nav-contact:hover { background: var(--orange-dk); }
-.nav-contact .arrow { font-size: 13px; }
+.nav-contact .arrow { font-size: 14px; }
 .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
 .hamburger span { display: block; width: 24px; height: 2px; background: var(--gray-dk); border-radius: 2px; transition: var(--trans); }
 .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -281,9 +280,8 @@ function commonHeader(activePage: string = '') {
   const isRecruit = activePage === 'recruit'
   return `
 <header class="header" id="header">
-  <a href="/" class="header-logo" style="position:relative;" aria-label="株式会社れーゔ トップへ">
-    <img src="/static/logo-white.jpg" alt="株式会社れーゔ" class="logo-white" />
-    <img src="/static/logo-black.jpg" alt="株式会社れーゔ" class="logo-black" />
+  <a href="/" class="header-logo" aria-label="株式会社れーゔ トップへ">
+    <img src="/static/logo-header.jpg" alt="株式会社れーゔ" />
   </a>
   <div class="header-nav-wrap">
     <nav>
