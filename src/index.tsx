@@ -1578,7 +1578,7 @@ ${commonHeader('service')}
         些細なことでも構いません。まずはお気軽にお問い合わせください。<br />
         担当者より2〜3営業日以内にご連絡いたします。
       </p>
-      <a href="/contact" class="btn-cta">お問い合わせフォームへ　→</a>
+      <a href="/contact" class="btn-cta" style="color:#fff;">お問い合わせフォームへ　→</a>
     </div>
 
   </div>
