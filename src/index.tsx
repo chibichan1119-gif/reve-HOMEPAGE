@@ -751,7 +751,8 @@ app.get('/', (c) => {
 .recruit-image img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── CTA ── */
-.cta-section { background: var(--black); padding: 100px 40px; text-align: center; }
+.cta-section { background: linear-gradient(135deg, #1a0a00 0%, #3d1800 40%, #6b2e00 70%, #e57e3f 100%); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(229,126,63,0.25) 0%, transparent 60%); pointer-events: none; }
 .cta-title { font-family: var(--font-serif); font-size: 36px; font-weight: 500; color: var(--white); line-height: 1.5; margin-bottom: 20px; letter-spacing: 0.04em; }
 .cta-desc { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 44px; line-height: 1.85; }
 
