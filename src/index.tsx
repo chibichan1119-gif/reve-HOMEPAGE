@@ -793,21 +793,21 @@ ${commonHeader('home')}
     <div class="marquee-wrap">
       <div class="marquee">
         <span>解体事業</span><span class="sep">✦</span>
-        <span>イベント・催事</span><span class="sep">✦</span>
-        <span>アウトソーシング</span><span class="sep">✦</span>
+        <span>イベント・催事事業</span><span class="sep">✦</span>
+        <span>アウトソーシング事業</span><span class="sep">✦</span>
         <span>SES事業</span><span class="sep">✦</span>
-        <span>Demolition</span><span class="sep">✦</span>
-        <span>Event &amp; Exhibition</span><span class="sep">✦</span>
-        <span>BPO</span><span class="sep">✦</span>
-        <span>IT Solutions</span><span class="sep">✦</span>
         <span>解体事業</span><span class="sep">✦</span>
-        <span>イベント・催事</span><span class="sep">✦</span>
-        <span>アウトソーシング</span><span class="sep">✦</span>
+        <span>イベント・催事事業</span><span class="sep">✦</span>
+        <span>アウトソーシング事業</span><span class="sep">✦</span>
         <span>SES事業</span><span class="sep">✦</span>
-        <span>Demolition</span><span class="sep">✦</span>
-        <span>Event &amp; Exhibition</span><span class="sep">✦</span>
-        <span>BPO</span><span class="sep">✦</span>
-        <span>IT Solutions</span><span class="sep">✦</span>
+        <span>解体事業</span><span class="sep">✦</span>
+        <span>イベント・催事事業</span><span class="sep">✦</span>
+        <span>アウトソーシング事業</span><span class="sep">✦</span>
+        <span>SES事業</span><span class="sep">✦</span>
+        <span>解体事業</span><span class="sep">✦</span>
+        <span>イベント・催事事業</span><span class="sep">✦</span>
+        <span>アウトソーシング事業</span><span class="sep">✦</span>
+        <span>SES事業</span><span class="sep">✦</span>
       </div>
     </div>
   </div>
