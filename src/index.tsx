@@ -289,7 +289,7 @@ function commonHeader(activePage: string = '') {
         <li><a href="/" class="nav-link${isHome ? ' active' : ''}">ホーム</a></li>
         <li><a href="/#about" class="nav-link${isAbout ? ' active' : ''}">会社概要</a></li>
         <li><a href="/#service" class="nav-link${isService ? ' active' : ''}">事業内容</a></li>
-        <li><a href="/#reve" class="nav-link${isReve ? ' active' : ''}">れーゔについて</a></li>
+        <li><a href="/reve" class="nav-link${isReve ? ' active' : ''}">れーゔについて</a></li>
         <li><a href="/#news" class="nav-link${isNews ? ' active' : ''}">ニュース</a></li>
         <li><a href="/#recruit" class="nav-link${isRecruit ? ' active' : ''}">採用情報</a></li>
       </ul>
@@ -307,7 +307,7 @@ function commonHeader(activePage: string = '') {
     <li><a href="/" class="sp-nav-link">ホーム</a></li>
     <li><a href="/#about" class="sp-nav-link">会社概要</a></li>
     <li><a href="/#service" class="sp-nav-link">事業内容</a></li>
-    <li><a href="/#reve" class="sp-nav-link">れーゔについて</a></li>
+    <li><a href="/reve" class="sp-nav-link">れーゔについて</a></li>
     <li><a href="/#news" class="sp-nav-link">ニュース</a></li>
     <li><a href="/#recruit" class="sp-nav-link">採用情報</a></li>
     <li><a href="/contact" class="sp-nav-link" style="color:var(--orange);font-weight:600;">お問い合わせ ➣</a></li>
@@ -829,7 +829,7 @@ ${commonHeader('home')}
         解体・イベント・アウトソーシング・SESの4事業を通じて、<br />
         人と企業の可能性を最大限に引き出します。
       </p>
-      <a href="/#reve" class="btn-orange reveal" style="margin-top:16px;">れーゔについて　→</a>
+      <a href="/reve" class="btn-orange reveal" style="margin-top:16px;">れーゔについて　→</a>
     </div>
     <div class="about-image reveal">
       <div class="about-logo-display">
@@ -1106,6 +1106,286 @@ if (form && success) {
   });
 }
 </script>
+</body>
+</html>`)
+})
+
+/* ================================================================
+   れーゔについて /reve
+   ================================================================ */
+app.get('/reve', (c) => {
+  return c.html(`<!DOCTYPE html>
+<html lang="ja">
+<head>${commonHead('れーゔについて | 株式会社れーゔ', '株式会社れーゔの企業理念・代表メッセージ。reve（れーゔ）はフランス語で「夢」を意味します。')}
+<style>
+/* ── REVE PAGE ── */
+.reve-page { background: var(--white); }
+
+/* ヴィジョンセクション */
+.reve-vision {
+  max-width: var(--max-w); margin: 0 auto; padding: 100px 40px 80px;
+}
+.reve-vision-label {
+  font-family: var(--font-en); font-size: 11px; font-weight: 600;
+  color: var(--orange); letter-spacing: 0.3em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.reve-vision-title {
+  font-family: var(--font-serif); font-size: clamp(28px, 4vw, 48px);
+  font-weight: 400; color: var(--gray-dk); line-height: 1.4;
+  letter-spacing: 0.04em; margin-bottom: 48px;
+}
+.reve-vision-title em {
+  font-style: normal;
+  background: linear-gradient(135deg, #e07020, #c85010, #a03800);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.reve-vision-body {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.reve-vision-text p {
+  font-size: 15px; color: var(--gray-md); line-height: 2.1;
+  margin-bottom: 28px;
+}
+.reve-vision-text p:last-child { margin-bottom: 0; }
+.reve-name-block {
+  background: var(--black); border-radius: 16px; padding: 48px 40px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; min-height: 260px;
+}
+.reve-name-fr {
+  font-family: var(--font-en); font-size: 64px; font-weight: 700;
+  background: linear-gradient(135deg, #e07020, #c85010);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; letter-spacing: 0.08em; line-height: 1;
+  margin-bottom: 20px;
+}
+.reve-name-meaning {
+  font-family: var(--font-serif); font-size: 18px; color: rgba(255,255,255,0.85);
+  letter-spacing: 0.1em; margin-bottom: 12px;
+}
+.reve-name-sub {
+  font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; line-height: 1.8;
+}
+
+/* 区切りライン */
+.reve-divider {
+  border: none; border-top: 1px solid var(--border);
+  max-width: var(--max-w); margin: 0 auto; padding: 0 40px;
+}
+
+/* 代表メッセージ */
+.reve-message {
+  background: var(--cream); padding: 100px 0;
+}
+.reve-message-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 40px;
+}
+.reve-message-label {
+  font-family: var(--font-en); font-size: 11px; font-weight: 600;
+  color: var(--orange); letter-spacing: 0.3em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.reve-message-title {
+  font-family: var(--font-serif); font-size: clamp(24px, 3vw, 36px);
+  font-weight: 400; color: var(--gray-dk); line-height: 1.4;
+  letter-spacing: 0.04em; margin-bottom: 64px;
+}
+.reve-message-grid {
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start;
+}
+.reve-message-profile {
+  position: sticky; top: 120px;
+}
+.reve-message-photo {
+  width: 100%; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden;
+  background: linear-gradient(135deg, #e8ddd5 0%, #d4c8bd 100%);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+}
+.reve-message-photo-placeholder {
+  text-align: center;
+}
+.reve-message-photo-icon { font-size: 64px; opacity: 0.4; margin-bottom: 12px; }
+.reve-message-photo-text { font-size: 13px; color: var(--gray-lt); }
+.reve-message-name-en {
+  font-family: var(--font-en); font-size: 11px; color: var(--gray-lt);
+  letter-spacing: 0.12em; margin-bottom: 6px;
+}
+.reve-message-name-ja {
+  font-family: var(--font-serif); font-size: 22px; color: var(--gray-dk);
+  letter-spacing: 0.08em; margin-bottom: 4px;
+}
+.reve-message-position {
+  font-size: 12px; color: var(--orange); letter-spacing: 0.06em;
+}
+.reve-message-body p {
+  font-size: 15px; color: var(--gray-md); line-height: 2.2;
+  margin-bottom: 32px;
+}
+.reve-message-body p:last-child { margin-bottom: 0; }
+.reve-message-sig {
+  margin-top: 48px; padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 20px;
+}
+.reve-message-sig-name {
+  font-family: var(--font-serif); font-size: 20px; color: var(--gray-dk);
+  letter-spacing: 0.06em;
+}
+.reve-message-sig-title {
+  font-size: 12px; color: var(--gray-lt); margin-top: 4px;
+}
+
+/* CTA */
+.reve-cta {
+  background: var(--black); padding: 100px 40px; text-align: center;
+}
+.reve-cta-title {
+  font-family: var(--font-serif); font-size: clamp(22px, 3vw, 34px);
+  font-weight: 400; color: var(--white); line-height: 1.5;
+  letter-spacing: 0.04em; margin-bottom: 20px;
+}
+.reve-cta-desc {
+  font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.9;
+  margin-bottom: 40px;
+}
+
+/* レスポンシブ */
+@media (max-width: 900px) {
+  .reve-vision-body { grid-template-columns: 1fr; gap: 48px; }
+  .reve-message-grid { grid-template-columns: 1fr; gap: 48px; }
+  .reve-message-profile { position: static; }
+  .reve-message-photo { aspect-ratio: 4/3; }
+}
+@media (max-width: 600px) {
+  .reve-vision { padding: 80px 24px 60px; }
+  .reve-message-inner { padding: 0 24px; }
+  .reve-cta { padding: 80px 24px; }
+}
+</style>
+</head>
+<body>
+${commonHeader('reve')}
+
+<div class="page-hero">
+  <div class="page-hero-en reveal">About RÊVE</div>
+  <h1 class="page-hero-title reveal">れーゔについて</h1>
+  <div class="breadcrumb reveal">
+    <a href="/">HOME</a>
+    <span>›</span>
+    <span>れーゔについて</span>
+  </div>
+</div>
+
+<div class="reve-page">
+
+  <!-- ===== 企業理念 ===== -->
+  <section class="reve-vision">
+    <div class="reve-vision-label reveal">Our Philosophy</div>
+    <h2 class="reve-vision-title reveal">
+      仕事を通じて、<br /><em>人生の選択肢</em>を広げる。
+    </h2>
+    <div class="reve-vision-body">
+      <div class="reve-vision-text reveal">
+        <p>
+          株式会社れーゔは、仕事を通じて人々の人生に新たな選択肢と可能性を提供します。
+          仕事は人生の大半を占める大切な要素であり、私たちは単なる雇用の仲介ではなく、
+          一人ひとりが自分らしく生きるための「人生選択」を支援する存在でありたいと考えています。
+        </p>
+        <p>
+          「reve（れーゔ）」はフランス語で「夢」を意味します。
+          この名前には、夢を持ち、それを実現するための挑戦を支えるという想いが込められています。
+        </p>
+        <p>
+          私たちは、働く人と企業の間に真のマッチングを実現し、
+          個々の成長、企業の発展、そして社会全体の活力につなげます。
+          れーゔは夢を描ける場所、そしてその夢を叶える場所として挑戦を続けます。
+        </p>
+      </div>
+      <div class="reve-name-block reveal">
+        <div class="reve-name-fr">rêve</div>
+        <div class="reve-name-meaning">夢 / Dream</div>
+        <div class="reve-name-sub">
+          フランス語で「夢」を意味する言葉。<br />
+          夢を持ち、実現するための挑戦を支える。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="reve-divider" />
+
+  <!-- ===== 代表メッセージ ===== -->
+  <section class="reve-message">
+    <div class="reve-message-inner">
+      <div class="reve-message-label reveal">Message</div>
+      <h2 class="reve-message-title reveal">代表メッセージ</h2>
+      <div class="reve-message-grid">
+        <div class="reve-message-profile reveal">
+          <div class="reve-message-photo">
+            <div class="reve-message-photo-placeholder">
+              <div class="reve-message-photo-icon">👤</div>
+              <div class="reve-message-photo-text">代表写真</div>
+            </div>
+          </div>
+          <div class="reve-message-name-en">Representative Director</div>
+          <div class="reve-message-name-ja">飯間 玲太</div>
+          <div class="reve-message-position">代表取締役</div>
+        </div>
+        <div class="reve-message-body reveal">
+          <p>
+            株式会社れーゔを設立した想いは、ただひとつ—<br />
+            「人の人生を担える会社をつくりたい」という強い信念でした。
+          </p>
+          <p>
+            働くことは、単に生活のための手段ではありません。
+            仕事を通じて人は成長し、繋がり、夢を形にしていきます。
+            しかし現実には、自分に合った仕事や働き方に出会えず、
+            可能性を閉ざしてしまっている人が多くいます。
+          </p>
+          <p>
+            れーゔは、そういった一人ひとりの「選択肢」を広げるために存在しています。
+            解体事業・イベント事業・アウトソーシング事業・SES事業という
+            4つの領域を通じて、様々なバックグラウンドを持つ方々に
+            活躍できる場を提供してきました。
+          </p>
+          <p>
+            まだ小さな会社ですが、私たちは本気で「人の人生を担える会社」を目指しています。
+            社員一人ひとりが誇りを持って働ける環境をつくり、
+            お客様・パートナーの皆様と共に成長し続けることが、
+            れーゔの使命です。
+          </p>
+          <p>
+            夢を描ける場所、そしてその夢を叶える場所へ。<br />
+            これからも挑戦し続けるれーゔを、どうぞよろしくお願いいたします。
+          </p>
+          <div class="reve-message-sig">
+            <div>
+              <div class="reve-message-sig-name">飯間 玲太</div>
+              <div class="reve-message-sig-title">株式会社れーゔ 代表取締役</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="reve-cta">
+    <h2 class="reve-cta-title reveal">
+      夢を描ける場所、<br />そしてその夢を叶える場所へ。
+    </h2>
+    <p class="reve-cta-desc reveal">
+      れーゔは、挑戦し続けるすべての人と企業のパートナーです。
+    </p>
+    <a href="/contact" class="btn-orange reveal">お問い合わせ　→</a>
+  </section>
+
+</div>
+
+${commonFooter()}
+<script>${COMMON_JS}</script>
 </body>
 </html>`)
 })
