@@ -175,7 +175,7 @@ ul { list-style: none; }
 .svc-page { padding: 80px 0 120px; background: var(--white); }
 .svc-page-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; }
 .svc-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 100px; }
-.svc-overview-img { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: var(--cream); display: flex; align-items: center; justify-content: center; }
+.svc-overview-img { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
 .svc-overview-img img { width: 100%; height: 100%; object-fit: cover; }
 .svc-overview-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f0ebe4 0%, #e8ddd5 100%); }
 .svc-num { font-family: var(--font-en); font-size: 64px; font-weight: 700; color: var(--border); line-height: 1; margin-bottom: 16px; letter-spacing: -0.02em; }
@@ -1436,7 +1436,7 @@ app.get('/service/:slug', (c) => {
 .svc-overview-img-inner-styled {
   width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, ${svc.color}30 0%, ${svc.color}60 100%);
+  background: transparent;
   padding: 40px;
 }
 </style>
