@@ -83,30 +83,32 @@ ul { list-style: none; }
   background: var(--white);
   box-shadow: 0 1px 0 var(--border);
 }
-.header-logo { display: flex; align-items: center; width: 130px; height: 52px; flex-shrink: 0; }
+.header-logo { display: flex; align-items: center; width: 120px; height: 48px; flex-shrink: 0; position: relative; }
 .header-logo img { width: 100%; height: 100%; object-fit: contain; object-position: left center; transition: opacity 0.3s ease; }
-/* 白胎時は黒ロゴのみ表示 */
-.header .logo-white { opacity: 0; position: absolute; }
+/* 白背景時は黒ロゴのみ表示 */
+.header .logo-white { opacity: 0; position: absolute; top: 0; left: 0; }
 .header .logo-black { opacity: 1; }
 .header-nav-wrap {
-  background: var(--cream); border-radius: 40px; padding: 0 20px; height: 56px;
+  background: var(--cream); border-radius: 40px; padding: 0 16px; height: 52px;
   display: flex; align-items: center;
 }
-.nav-list { display: flex; align-items: center; gap: 2px; }
+.nav-list { display: flex; align-items: center; gap: 0; }
 .nav-link {
-  display: block; font-family: var(--font-sans); font-size: 13px; color: var(--gray-dk);
-  padding: 4px 10px; border-radius: 6px; transition: background var(--trans), color var(--trans); line-height: 1.75;
+  display: block; font-family: var(--font-sans); font-size: 12.5px; color: var(--gray-dk);
+  padding: 4px 9px; border-radius: 6px; transition: background var(--trans), color var(--trans); line-height: 1.75;
+  white-space: nowrap;
 }
 .header.scrolled .nav-link, .header.solid .nav-link { color: var(--gray-dk); }
 .nav-link:hover { background: var(--border); }
 .nav-link.active { color: var(--orange); font-weight: 600; }
 .nav-contact {
-  display: flex; align-items: center; gap: 6px;
-  background: rgb(30,30,30); border: 1px solid #004f66; border-radius: 40px;
-  padding: 8px 14px; color: var(--white); font-family: var(--font-sans); font-size: 12px;
-  margin-left: 12px; transition: all var(--trans); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--orange); border-radius: 40px;
+  padding: 9px 18px; color: var(--white); font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  margin-left: 10px; transition: background var(--trans); white-space: nowrap;
 }
-.nav-contact:hover { background: #004f66; }
+.nav-contact:hover { background: var(--orange-dk); }
+.nav-contact .arrow { font-size: 13px; }
 .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
 .hamburger span { display: block; width: 24px; height: 2px; background: var(--gray-dk); border-radius: 2px; transition: var(--trans); }
 .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -273,6 +275,10 @@ function commonHeader(activePage: string = '') {
   const isContact = activePage === 'contact'
   const isService = activePage === 'service'
   const isHome = activePage === 'home'
+  const isAbout = activePage === 'about'
+  const isReve = activePage === 'reve'
+  const isNews = activePage === 'news'
+  const isRecruit = activePage === 'recruit'
   return `
 <header class="header" id="header">
   <a href="/" class="header-logo" style="position:relative;" aria-label="株式会社れーゔ トップへ">
@@ -282,13 +288,16 @@ function commonHeader(activePage: string = '') {
   <div class="header-nav-wrap">
     <nav>
       <ul class="nav-list">
-        <li><a href="/#about" class="nav-link${isHome ? ' active' : ''}">会社概要</a></li>
+        <li><a href="/" class="nav-link${isHome ? ' active' : ''}">ホーム</a></li>
+        <li><a href="/#about" class="nav-link${isAbout ? ' active' : ''}">会社概要</a></li>
         <li><a href="/#service" class="nav-link${isService ? ' active' : ''}">事業内容</a></li>
-        <li><a href="/#recruit" class="nav-link">採用情報</a></li>
+        <li><a href="/#reve" class="nav-link${isReve ? ' active' : ''}">れーゔについて</a></li>
+        <li><a href="/#news" class="nav-link${isNews ? ' active' : ''}">ニュース</a></li>
+        <li><a href="/#recruit" class="nav-link${isRecruit ? ' active' : ''}">採用情報</a></li>
       </ul>
     </nav>
     <a href="/contact" class="nav-contact${isContact ? ' active' : ''}">
-      お問い合わせ
+      お問い合わせ<span class="arrow">➣</span>
     </a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="メニュー">
@@ -297,10 +306,13 @@ function commonHeader(activePage: string = '') {
 </header>
 <nav class="sp-nav" id="spNav">
   <ul class="sp-nav-list">
+    <li><a href="/" class="sp-nav-link">ホーム</a></li>
     <li><a href="/#about" class="sp-nav-link">会社概要</a></li>
     <li><a href="/#service" class="sp-nav-link">事業内容</a></li>
+    <li><a href="/#reve" class="sp-nav-link">れーゔについて</a></li>
+    <li><a href="/#news" class="sp-nav-link">ニュース</a></li>
     <li><a href="/#recruit" class="sp-nav-link">採用情報</a></li>
-    <li><a href="/contact" class="sp-nav-link">お問い合わせ</a></li>
+    <li><a href="/contact" class="sp-nav-link" style="color:var(--orange);font-weight:600;">お問い合わせ ➣</a></li>
   </ul>
 </nav>`
 }
