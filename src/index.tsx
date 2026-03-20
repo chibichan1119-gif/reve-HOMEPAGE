@@ -66,14 +66,14 @@ ul { list-style: none; }
   color: var(--gray-dk); line-height: 1.3; letter-spacing: 0.04em; margin-bottom: 24px;
 }
 
-/* ── HEADER ── */
+/* トップページ: 動画が白背景なのでヘッダーは常に白胎 */
 .header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: transparent; padding: 12px 40px;
+  background: rgba(255,255,255,0.92); padding: 12px 40px;
   display: flex; align-items: center; justify-content: space-between;
   transition: background var(--trans), box-shadow var(--trans);
+  backdrop-filter: blur(12px);
 }
-/* トップページ: スクロール後は白背景 */
 .header.scrolled {
   background: var(--white);
   box-shadow: 0 2px 20px rgba(0,0,0,0.08);
@@ -85,45 +85,30 @@ ul { list-style: none; }
 }
 .header-logo { display: flex; align-items: center; width: 130px; height: 52px; flex-shrink: 0; }
 .header-logo img { width: 100%; height: 100%; object-fit: contain; object-position: left center; transition: opacity 0.3s ease; }
-/* ヘッダー透明時は白ロゴ、白背景時は黒ロゴ */
-.header .logo-white { opacity: 1; position: absolute; }
-.header .logo-black { opacity: 0; }
-.header.scrolled .logo-white, .header.solid .logo-white { opacity: 0; }
-.header.scrolled .logo-black, .header.solid .logo-black { opacity: 1; }
+/* 白胎時は黒ロゴのみ表示 */
+.header .logo-white { opacity: 0; position: absolute; }
+.header .logo-black { opacity: 1; }
 .header-nav-wrap {
-  background: rgba(255,255,255,0.15); border-radius: 40px; padding: 0 20px; height: 56px;
+  background: var(--cream); border-radius: 40px; padding: 0 20px; height: 56px;
   display: flex; align-items: center;
-  backdrop-filter: blur(8px);
-  transition: background var(--trans);
-}
-.header.scrolled .header-nav-wrap, .header.solid .header-nav-wrap {
-  background: var(--cream);
-  backdrop-filter: none;
 }
 .nav-list { display: flex; align-items: center; gap: 2px; }
 .nav-link {
-  display: block; font-family: var(--font-sans); font-size: 13px; color: var(--white);
+  display: block; font-family: var(--font-sans); font-size: 13px; color: var(--gray-dk);
   padding: 4px 10px; border-radius: 6px; transition: background var(--trans), color var(--trans); line-height: 1.75;
 }
 .header.scrolled .nav-link, .header.solid .nav-link { color: var(--gray-dk); }
-.nav-link:hover { background: rgba(255,255,255,0.2); }
-.header.scrolled .nav-link:hover, .header.solid .nav-link:hover { background: var(--border); }
+.nav-link:hover { background: var(--border); }
 .nav-link.active { color: var(--orange); font-weight: 600; }
 .nav-contact {
   display: flex; align-items: center; gap: 6px;
-  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); border-radius: 40px;
+  background: rgb(30,30,30); border: 1px solid #004f66; border-radius: 40px;
   padding: 8px 14px; color: var(--white); font-family: var(--font-sans); font-size: 12px;
   margin-left: 12px; transition: all var(--trans); white-space: nowrap;
-  backdrop-filter: blur(8px);
 }
-.header.scrolled .nav-contact, .header.solid .nav-contact {
-  background: rgb(30,30,30); border-color: #004f66;
-}
-.nav-contact:hover { background: rgba(255,255,255,0.3); }
-.header.scrolled .nav-contact:hover, .header.solid .nav-contact:hover { background: #004f66; }
+.nav-contact:hover { background: #004f66; }
 .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-.hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--trans); }
-.header.scrolled .hamburger span, .header.solid .hamburger span { background: var(--gray-dk); }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--gray-dk); border-radius: 2px; transition: var(--trans); }
 .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .hamburger.active span:nth-child(2) { opacity: 0; }
 .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -381,15 +366,13 @@ function commonFooter() {
 const COMMON_JS = `
 const header = document.getElementById('header');
 if (header) {
-  // 動画ヒーローがあるページ（トップ）は透明→白流れ、それ以外は常に白
-const heroEl = document.querySelector('.hero-video-wrap');
+  const heroEl = document.querySelector('.hero-video-wrap');
   if (heroEl) {
-    // トップページ: スクロールで切り替え
+    // トップページ: スクロール量に応じてshadow追加
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 60);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   } else {
-    // 内部ページ: 常に solid
     header.classList.add('solid');
   }
 }
@@ -565,12 +548,40 @@ app.get('/', (c) => {
 <head>${commonHead('株式会社れーゔ', '株式会社れーゔは、人々の夢の実現を支援し、仕事を通じて人生に新たな選択肢と可能性を提供します。解体事業・イベント催事事業・アウトソーシング事業・SES事業を展開。')}
 <style>
 /* ── HERO ── */
-.hero { height: 100vh; min-height: 700px; position: relative; display: flex; align-items: flex-end; overflow: hidden; }
+.hero {
+  height: 100vh; min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
 .hero-video-wrap { position: absolute; inset: 0; }
-.hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.65) 90%, rgba(0,0,0,0.82) 100%); }
-.hero-content { position: relative; z-index: 1; width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 40px 100px; }
-.hero-text { font-family: var(--font-serif); font-size: 22px; font-weight: 400; line-height: 1.7; color: var(--white); max-width: 680px; margin-bottom: 48px; text-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+.hero-video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+/* 動画は白背景・テキスト入りなのでオーバーレイなし */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hero-scroll-hint span {
+  font-family: var(--font-en); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; color: rgba(0,0,0,0.35); text-transform: uppercase;
+}
+.hero-scroll-arrow {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+  animation: scrollArrow 1.8s ease infinite;
+}
+@keyframes scrollArrow {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
 
 /* ── STRENGTHS ── */
 .strengths { background: var(--black); padding: 64px 40px 24px; }
@@ -647,15 +658,14 @@ app.get('/', (c) => {
 @media (max-width: 990px) {
   .about-inner, .recruit-inner, .company-inner { grid-template-columns: 1fr; gap: 48px; }
   .hero-content { padding: 0 24px 60px; }
-  .hero { height: 100vh; min-height: 600px; }
+  .hero { height: 100vh; min-height: 500px; }
   .hero-text { font-size: 17px; }
   .strengths-cards { flex-direction: column; }
   .service-header { flex-direction: column; align-items: flex-start; gap: 16px; }
   .service-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .hero { height: 100vh; min-height: 500px; }
-  .hero-text { font-size: 15px; }
+  .hero { height: 100vh; min-height: 400px; }
   .about-inner, .recruit-inner, .company-inner { padding: 0 24px; }
   .service-inner { padding: 0 24px; }
   .strengths { padding: 48px 24px 16px; }
@@ -669,20 +679,12 @@ ${commonHeader('home')}
 <section class="hero">
   <div class="hero-video-wrap">
     <video class="hero-video" autoplay muted loop playsinline preload="auto">
-      <source src="/static/reve2.mp4" type="video/mp4" />
+      <source src="/static/reve-top.mp4" type="video/mp4" />
     </video>
   </div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <p class="hero-text reveal">
-      「rêve」はフランス語で「夢」を意味します。<br />
-      仕事を通じて、人生に新たな選択肢と可能性を。<br />
-      人の人生を担える会社へ。
-    </p>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;">
-      <a href="#service" class="btn-orange reveal">事業内容を見る</a>
-      <a href="/contact" class="btn-outline reveal" style="border-color:rgba(255,255,255,0.7);color:var(--white);background:rgba(255,255,255,0.12);backdrop-filter:blur(4px);">お問い合わせ</a>
-    </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="hero-scroll-arrow"></div>
   </div>
 </section>
 
