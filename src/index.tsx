@@ -829,7 +829,7 @@ ${commonHeader('home')}
         解体・イベント・アウトソーシング・SESの4事業を通じて、<br />
         人と企業の可能性を最大限に引き出します。
       </p>
-      <a href="/contact" class="btn-orange reveal" style="margin-top:16px;">お問い合わせ　→</a>
+      <a href="/#reve" class="btn-orange reveal" style="margin-top:16px;">れーゔについて　→</a>
     </div>
     <div class="about-image reveal">
       <div class="about-logo-display">
