@@ -122,8 +122,8 @@ ul { list-style: none; }
 .footer { background: var(--black); }
 .footer-top { padding: 80px 40px 60px; max-width: var(--max-w); margin: 0 auto; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
-.footer-logo-wrap { display: inline-block; background: var(--white); border-radius: 8px; padding: 6px 10px; margin-bottom: 4px; }
-.footer-logo-img { width: 110px; height: auto; display: block; object-fit: contain; }
+.footer-logo-wrap { display: inline-block; margin-bottom: 4px; }
+.footer-logo-img { width: 140px; height: auto; display: block; object-fit: contain; }
 .footer-brand-tagline { font-family: var(--font-serif); font-size: 15px; font-weight: 500; color: var(--white); line-height: 1.6; margin-bottom: 12px; margin-top: 16px; }
 .footer-brand-name { font-family: var(--font-en); font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; margin-bottom: 16px; }
 .footer-addr { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.9; font-style: normal; }
@@ -325,7 +325,7 @@ function commonFooter() {
     <div class="footer-grid">
       <div>
         <div class="footer-logo-wrap">
-          <img src="/static/logo-white.jpg" alt="株式会社れーゔ" class="footer-logo-img" />
+          <img src="/static/logo-footer.jpg" alt="株式会社れーゔ" class="footer-logo-img" />
         </div>
         <p class="footer-brand-tagline">人の人生を担える会社へ</p>
         <p class="footer-brand-name">RÊVE Co., Ltd.</p>
