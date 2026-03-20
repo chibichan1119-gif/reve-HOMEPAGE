@@ -191,10 +191,22 @@ ul { list-style: none; }
 .svc-achievements { margin-bottom: 60px; }
 .svc-achievements h4 { font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--gray-dk); margin-bottom: 28px; }
 .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.achievement-card { background: var(--black); border-radius: 12px; padding: 32px 24px; text-align: center; }
-.achievement-num { font-family: var(--font-en); font-size: 40px; font-weight: 700; color: var(--orange); line-height: 1; margin-bottom: 8px; }
-.achievement-num span { font-size: 20px; }
-.achievement-label { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+.achievement-card {
+  background: var(--white); border-radius: 12px; padding: 32px 24px; text-align: center;
+  border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.achievement-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--orange), #c85010);
+}
+.achievement-num {
+  font-family: var(--font-en); font-size: 48px; font-weight: 700;
+  color: var(--orange); line-height: 1; margin-bottom: 8px;
+  display: flex; align-items: baseline; justify-content: center; gap: 2px;
+}
+.achievement-num span { font-size: 22px; }
+.achievement-label { font-size: 12px; color: var(--gray-lt); line-height: 1.6; }
 .svc-flow { margin-bottom: 60px; }
 .svc-flow h4 { font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--gray-dk); margin-bottom: 28px; }
 .flow-steps { display: flex; flex-direction: column; gap: 0; }
@@ -418,6 +430,44 @@ const revealObs = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// カウントアップ演出
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const card = entry.target;
+    const numEl = card.querySelector('.count-num');
+    if (!numEl) return;
+    const target = parseInt(numEl.dataset.target || '0', 10);
+    const suffix = numEl.dataset.suffix || '';
+    const duration = 1600;
+    const start = performance.now();
+    // カード入場アニメーション
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 50);
+    });
+    // 数字カウントアップ
+    const tick = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // easeOutQuart
+      const ease = 1 - Math.pow(1 - progress, 4);
+      const current = Math.floor(ease * target);
+      numEl.textContent = current;
+      if (progress < 1) requestAnimationFrame(tick);
+      else numEl.textContent = target;
+    };
+    setTimeout(() => requestAnimationFrame(tick), 200);
+    countObs.unobserve(card);
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.count-card').forEach(el => countObs.observe(el));
 `
 
 /* ================================================================
@@ -1401,11 +1451,18 @@ app.get('/service/:slug', (c) => {
 
   const others = SERVICE_LIST.filter(s => s.slug !== slug)
 
-  const achievementsHtml = svc.achievements.map(a => `
-    <div class="achievement-card reveal">
-      <div class="achievement-num">${a.num}</div>
+  const achievementsHtml = svc.achievements.map(a => {
+    const match = a.num.match(/^(\d+)(\D*)$/)
+    const numVal = match ? match[1] : '0'
+    const suffix = match ? match[2] : ''
+    return `
+    <div class="achievement-card count-card">
+      <div class="achievement-num">
+        <span class="count-num" data-target="${numVal}" data-suffix="${suffix}">0</span><span>${suffix}</span>
+      </div>
       <div class="achievement-label" style="white-space:pre-line;">${a.label}</div>
-    </div>`).join('')
+    </div>`
+  }).join('')
 
   const flowHtml = svc.flow.map((step, i) => `
     <div class="flow-step reveal">
