@@ -753,6 +753,16 @@ app.get('/', (c) => {
 /* ── CTA ── */
 .cta-section { background: linear-gradient(135deg, #1a0a00 0%, #3d1800 40%, #6b2e00 70%, #e57e3f 100%); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
 .cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(229,126,63,0.25) 0%, transparent 60%); pointer-events: none; }
+.btn-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.12); color: var(--white);
+  font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1;
+  padding: 16px 40px; border-radius: var(--radius-btn);
+  border: 1.5px solid rgba(255,255,255,0.6);
+  backdrop-filter: blur(4px);
+  transition: background var(--trans), border-color var(--trans); white-space: nowrap;
+}
+.btn-cta:hover { background: rgba(255,255,255,0.25); border-color: var(--white); }
 .cta-title { font-family: var(--font-serif); font-size: 36px; font-weight: 500; color: var(--white); line-height: 1.5; margin-bottom: 20px; letter-spacing: 0.04em; }
 .cta-desc { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 44px; line-height: 1.85; }
 
@@ -989,7 +999,7 @@ ${commonHeader('home')}
   <div class="container">
     <h2 class="cta-title reveal">夢を描ける場所、<br />そしてその夢を叶える場所へ。</h2>
     <p class="cta-desc reveal">れーゔは、挑戦し続けるすべての人と企業のパートナーです。</p>
-    <a href="/contact" class="btn-orange reveal">お問い合わせ　→</a>
+    <a href="/contact" class="btn-cta reveal">お問い合わせ　→</a>
   </div>
 </div>
 
