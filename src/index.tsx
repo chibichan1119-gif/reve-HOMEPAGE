@@ -1150,7 +1150,8 @@ app.get('/reve', (c) => {
 }
 .reve-vision-text p:last-child { margin-bottom: 0; }
 .reve-name-block {
-  background: var(--black); border-radius: 16px; padding: 48px 40px;
+  background: var(--cream); border-radius: 16px; padding: 48px 40px;
+  border: 1px solid var(--border);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; min-height: 260px;
 }
@@ -1162,11 +1163,11 @@ app.get('/reve', (c) => {
   margin-bottom: 20px;
 }
 .reve-name-meaning {
-  font-family: var(--font-serif); font-size: 18px; color: rgba(255,255,255,0.85);
+  font-family: var(--font-serif); font-size: 18px; color: var(--gray-dk);
   letter-spacing: 0.1em; margin-bottom: 12px;
 }
 .reve-name-sub {
-  font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; line-height: 1.8;
+  font-size: 12px; color: var(--gray-lt); letter-spacing: 0.06em; line-height: 1.8;
 }
 
 /* 区切りライン */
