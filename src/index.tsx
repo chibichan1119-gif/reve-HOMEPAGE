@@ -161,6 +161,9 @@ ul { list-style: none; }
   padding: 140px 40px 80px;
   text-align: center; position: relative; overflow: hidden;
 }
+.page-hero-orb1 { position:absolute; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.2) 0%, transparent 70%); top:-80px; right:10%; animation: orbFloat1 14s ease-in-out infinite; pointer-events:none; }
+.page-hero-orb2 { position:absolute; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.12) 0%, transparent 70%); bottom:-40px; left:5%; animation: orbFloat2 18s ease-in-out infinite; pointer-events:none; }
+.page-hero-shimmer { position:absolute; width:200%; height:100%; top:0; left:-100%; background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%); animation: shimmer 8s ease-in-out infinite 2s; pointer-events:none; }
 .page-hero::before {
   content: ''; position: absolute; inset: 0;
   background: radial-gradient(ellipse at 65% 40%, rgba(229,126,63,0.2) 0%, transparent 55%);
@@ -219,6 +222,7 @@ ul { list-style: none; }
 .flow-step-body p { font-size: 13px; color: var(--gray-lt); line-height: 1.75; }
 .svc-cta { background: linear-gradient(135deg, #1a0a00 0%, #3d1800 40%, #6b2e00 70%, #e57e3f 100%); border-radius: 16px; padding: 64px 48px; text-align: center; margin-top: 80px; position: relative; overflow: hidden; }
 .svc-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(229,126,63,0.25) 0%, transparent 60%); pointer-events: none; }
+.svc-cta::after { content:''; position:absolute; width:200%; height:100%; top:0; left:-100%; background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%); animation: shimmer 6s ease-in-out infinite 1s; pointer-events:none; }
 .svc-cta h3 { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--white); margin-bottom: 16px; line-height: 1.5; position: relative; }
 .svc-cta p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 36px; line-height: 1.9; position: relative; }
 .other-services { background: var(--cream); padding: 80px 0; }
@@ -705,8 +709,17 @@ app.get('/', (c) => {
   100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
 }
 
+/* ── BACKGROUND ANIMATION KEYFRAMES ── */
+@keyframes orbFloat1 { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(40px,-30px) scale(1.1); } 66% { transform: translate(-20px,20px) scale(0.95); } }
+@keyframes orbFloat2 { 0%,100% { transform: translate(0,0) scale(1); } 40% { transform: translate(-50px,25px) scale(1.08); } 70% { transform: translate(30px,-40px) scale(0.92); } }
+@keyframes orbFloat3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(20px,35px) scale(1.05); } }
+@keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes shimmer { 0% { transform: translateX(-100%) skewX(-15deg); } 100% { transform: translateX(200%) skewX(-15deg); } }
+
 /* ── STRENGTHS ── */
-.strengths { background: var(--black); padding: 64px 40px 24px; }
+.strengths { background: var(--black); padding: 64px 40px 24px; position: relative; overflow: hidden; }
+.strengths::before { content:''; position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.12) 0%, transparent 70%); top:-100px; right:-80px; animation: orbFloat1 12s ease-in-out infinite; pointer-events:none; }
+.strengths::after { content:''; position:absolute; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.07) 0%, transparent 70%); bottom:-60px; left:10%; animation: orbFloat2 16s ease-in-out infinite; pointer-events:none; }
 .strengths-inner { max-width: var(--max-w); margin: 0 auto; }
 .strengths-cards { display: flex; gap: 24px; margin-bottom: 48px; }
 .str-card { flex: 1; color: var(--white); }
@@ -720,7 +733,9 @@ app.get('/', (c) => {
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
 /* ── ABOUT ── */
-.about { background: var(--white); padding: 112px 0; }
+.about { background: var(--white); padding: 112px 0; position: relative; overflow: hidden; }
+.about::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.05) 0%, transparent 65%); top:-150px; right:-100px; animation: orbFloat1 18s ease-in-out infinite; pointer-events:none; }
+.about::after { content:''; position:absolute; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.04) 0%, transparent 65%); bottom:-100px; left:-80px; animation: orbFloat3 22s ease-in-out infinite; pointer-events:none; }
 .about-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .about-label { font-family: var(--font-en); font-size: 11px; color: var(--orange); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
 .about-title { font-family: var(--font-serif); font-size: 36px; font-weight: 400; color: var(--gray-dk); line-height: 1.3; margin-bottom: 16px; letter-spacing: 0.04em; }
@@ -733,7 +748,9 @@ app.get('/', (c) => {
 .about-logo-display img { max-width: 260px; height: auto; }
 
 /* ── SERVICE ── */
-.service { background: var(--cream); padding: 112px 0; }
+.service { background: var(--cream); padding: 112px 0; position: relative; overflow: hidden; }
+.service::before { content:''; position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.08) 0%, transparent 65%); top:-80px; left:-60px; animation: orbFloat2 20s ease-in-out infinite; pointer-events:none; }
+.service::after { content:''; position:absolute; width:350px; height:350px; border-radius:50%; background:radial-gradient(circle, rgba(200,80,16,0.06) 0%, transparent 65%); bottom:-60px; right:-40px; animation: orbFloat1 15s ease-in-out infinite; pointer-events:none; }
 .service-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; }
 .service-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
 .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -750,7 +767,9 @@ app.get('/', (c) => {
 .svc-card-link:hover { gap: 10px; }
 
 /* ── RECRUIT ── */
-.recruit { background: var(--white); padding: 112px 0; }
+.recruit { background: var(--white); padding: 112px 0; position: relative; overflow: hidden; }
+.recruit::before { content:''; position:absolute; width:550px; height:550px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.05) 0%, transparent 65%); bottom:-120px; right:-100px; animation: orbFloat3 19s ease-in-out infinite; pointer-events:none; }
+.recruit::after { content:''; position:absolute; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.04) 0%, transparent 65%); top:-60px; left:20%; animation: orbFloat2 25s ease-in-out infinite; pointer-events:none; }
 .recruit-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .recruit-label { font-family: var(--font-en); font-size: 11px; color: var(--orange); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
 .recruit-title { font-family: var(--font-serif); font-size: 36px; font-weight: 400; color: var(--gray-dk); line-height: 1.3; margin-bottom: 16px; letter-spacing: 0.04em; }
@@ -762,6 +781,7 @@ app.get('/', (c) => {
 /* ── CTA ── */
 .cta-section { background: linear-gradient(135deg, #1a0a00 0%, #3d1800 40%, #6b2e00 70%, #e57e3f 100%); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
 .cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(229,126,63,0.25) 0%, transparent 60%); pointer-events: none; }
+.cta-section::after { content:''; position:absolute; width:200%; height:100%; top:0; left:-100%; background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%); animation: shimmer 6s ease-in-out infinite; pointer-events:none; }
 .btn-cta {
   display: inline-flex; align-items: center; justify-content: center;
   background: rgba(255,255,255,0.12); color: var(--white);
@@ -776,7 +796,8 @@ app.get('/', (c) => {
 .cta-desc { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 44px; line-height: 1.85; }
 
 /* ── COMPANY ── */
-.company { background: var(--white); padding: 112px 0; }
+.company { background: var(--white); padding: 112px 0; position: relative; overflow: hidden; }
+.company::before { content:''; position:absolute; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.05) 0%, transparent 65%); top:-80px; left:-60px; animation: orbFloat1 21s ease-in-out infinite; pointer-events:none; }
 .company-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .company-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
 .company-table tr { border-bottom: 1px solid var(--border); }
@@ -1069,6 +1090,7 @@ app.get('/contact', (c) => {
 ${commonHeader('contact')}
 
 <div class="page-hero">
+  <div class="page-hero-orb1"></div><div class="page-hero-orb2"></div><div class="page-hero-shimmer"></div>
   <div class="page-hero-en reveal">Contact</div>
   <h1 class="page-hero-title reveal">お問い合わせ</h1>
   <div class="breadcrumb reveal">
@@ -1340,6 +1362,7 @@ app.get('/reve', (c) => {
 ${commonHeader('reve')}
 
 <div class="page-hero">
+  <div class="page-hero-orb1"></div><div class="page-hero-orb2"></div><div class="page-hero-shimmer"></div>
   <div class="page-hero-en reveal">About RÊVE</div>
   <h1 class="page-hero-title reveal">れーゔについて</h1>
   <div class="breadcrumb reveal">
@@ -1522,6 +1545,7 @@ app.get('/service/:slug', (c) => {
 ${commonHeader('service')}
 
 <div class="page-hero">
+  <div class="page-hero-orb1"></div><div class="page-hero-orb2"></div><div class="page-hero-shimmer"></div>
   <div class="page-hero-en reveal">${svc.en}</div>
   <h1 class="page-hero-title reveal">${svc.title}</h1>
   <div class="breadcrumb reveal">
