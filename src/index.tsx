@@ -628,11 +628,10 @@ app.get('/', (c) => {
   text-align: left;
   z-index: 2;
   pointer-events: none;
-  animation: heroFadeIn 1.2s ease 0.4s both;
   width: auto;
 }
-@keyframes heroFadeIn {
-  from { opacity: 0; transform: translateY(20px); }
+@keyframes heroItemIn {
+  from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .hero-sub {
@@ -643,6 +642,8 @@ app.get('/', (c) => {
   letter-spacing: 0.06em;
   margin-bottom: 20px;
   display: block;
+  opacity: 0;
+  animation: heroItemIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
 }
 .hero-main {
   font-family: 'Noto Serif JP', serif;
@@ -660,12 +661,16 @@ app.get('/', (c) => {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  opacity: 0;
+  animation: heroItemIn 0.9s cubic-bezier(0.22,1,0.36,1) 0.7s forwards;
 }
 /* 「担える会社へ。」行: 濃い黒 */
 .hero-main-line2 {
   display: block;
   color: #1a1a1a;
   -webkit-text-fill-color: #1a1a1a;
+  opacity: 0;
+  animation: heroItemIn 0.9s cubic-bezier(0.22,1,0.36,1) 1.0s forwards;
 }
 .hero-tag {
   font-family: var(--font-en);
@@ -674,6 +679,8 @@ app.get('/', (c) => {
   color: #888;
   letter-spacing: 0.1em;
   display: block;
+  opacity: 0;
+  animation: heroItemIn 0.8s cubic-bezier(0.22,1,0.36,1) 1.3s forwards;
 }
 .hero-scroll-hint {
   position: absolute;
