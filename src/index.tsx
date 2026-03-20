@@ -574,13 +574,12 @@ app.get('/', (c) => {
 /* テキストオーバーレイ: 動画左下エリアに配置 */
 .hero-text-overlay {
   position: absolute;
-  left: 50%; bottom: 28%;
-  transform: translateX(-50%);
-  text-align: center;
+  left: 7%; bottom: 28%;
+  text-align: left;
   z-index: 2;
   pointer-events: none;
   animation: heroFadeIn 1.2s ease 0.4s both;
-  width: 90%;
+  width: auto;
 }
 @keyframes heroFadeIn {
   from { opacity: 0; transform: translateY(20px); }
@@ -730,12 +729,12 @@ app.get('/', (c) => {
 }
 @media (max-width: 600px) {
 @media (max-width: 990px) {
-  .hero-text-overlay { left: 50%; bottom: 26%; transform: translateX(-50%); text-align: center; }
+  .hero-text-overlay { left: 5%; bottom: 26%; transform: none; text-align: left; }
   .hero-main { font-size: clamp(34px, 6vw, 56px); }
   .hero-sub { font-size: 11px; margin-bottom: 16px; }
 }
 @media (max-width: 600px) {
-  .hero-text-overlay { left: 50%; bottom: 22%; transform: translateX(-50%); text-align: center; }
+  .hero-text-overlay { left: 5%; bottom: 22%; transform: none; text-align: left; }
   .hero-main { font-size: 30px; }
   .hero-sub { font-size: 10px; }
   .hero-tag { font-size: 10px; }
