@@ -308,7 +308,6 @@ function commonHeader(activePage: string = '') {
         <li><a href="/#about" class="nav-link${isAbout ? ' active' : ''}">会社概要</a></li>
         <li><a href="/#service" class="nav-link${isService ? ' active' : ''}">事業内容</a></li>
         <li><a href="/reve" class="nav-link${isReve ? ' active' : ''}">れーゔについて</a></li>
-        <li><a href="/#news" class="nav-link${isNews ? ' active' : ''}">ニュース</a></li>
         <li><a href="/#recruit" class="nav-link${isRecruit ? ' active' : ''}">採用情報</a></li>
       </ul>
     </nav>
@@ -326,7 +325,6 @@ function commonHeader(activePage: string = '') {
     <li><a href="/#about" class="sp-nav-link">会社概要</a></li>
     <li><a href="/#service" class="sp-nav-link">事業内容</a></li>
     <li><a href="/reve" class="sp-nav-link">れーゔについて</a></li>
-    <li><a href="/#news" class="sp-nav-link">ニュース</a></li>
     <li><a href="/#recruit" class="sp-nav-link">採用情報</a></li>
     <li><a href="/contact" class="sp-nav-link" style="color:var(--orange);font-weight:600;">お問い合わせ ➣</a></li>
   </ul>
