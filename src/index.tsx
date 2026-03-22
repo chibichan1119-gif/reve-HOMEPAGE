@@ -609,7 +609,7 @@ const SERVICE_LIST = [
 app.get('/', (c) => {
   return c.html(`<!DOCTYPE html>
 <html lang="ja">
-<head>${commonHead('株式会社れーゔ', '株式会社れーゔは、人々の夢の実現を支援し、仕事を通じて人生に新たな選択肢と可能性を提供します。解体事業・イベント催事事業・アウトソーシング事業・SES事業を展開。')}
+<head>${commonHead('株式会社れーゔ', '株式会社れーゔは、人々の夢の実現を支援し、仕事を通じて人生に新たな選択肢と可能性を提供します。SES事業・解体事業・イベント催事事業・アウトソーシング事業を展開。')}
 <style>
 /* ── HERO ── */
 .hero {
@@ -915,7 +915,7 @@ ${commonHeader('home')}
         その夢を叶えるための選択肢を増やすことを使命としています。
       </p>
       <p class="about-lead reveal">
-        解体・イベント・アウトソーシング・SESの4事業を通じて、<br />
+        SES・解体・イベント・アウトソーシングの4事業を通じて、<br />
         人と企業の可能性を最大限に引き出します。
       </p>
       <a href="/reve" class="btn-orange reveal" style="margin-top:16px;">れーゔについて　→</a>
@@ -1006,7 +1006,7 @@ ${commonHeader('home')}
       <p class="recruit-desc reveal">
         株式会社れーゔは、共に「人の人生を担える会社」を<br />
         つくっていく仲間を募集しています。<br /><br />
-        解体・イベント・アウトソーシング・SESの4事業で、<br />
+        SES・解体・イベント・アウトソーシングの4事業で、<br />
         多様なキャリアパスが用意されています。<br />
         未経験からでもチャレンジできる環境です。
       </p>
@@ -1110,7 +1110,7 @@ ${commonHeader('contact')}
       <div class="contact-card">
         <div class="contact-card-icon">📋</div>
         <div class="contact-card-title">事業に関するご相談</div>
-        <div class="contact-card-desc">解体・イベント・アウトソーシング・SESについてのご相談</div>
+        <div class="contact-card-desc">SES・解体・イベント・アウトソーシングについてのご相談</div>
       </div>
       <div class="contact-card">
         <div class="contact-card-icon">💼</div>
