@@ -361,10 +361,10 @@ function commonFooter() {
       <div class="footer-nav">
         <h4>Service</h4>
         <ul>
+          <li><a href="/service/ses">SES事業</a></li>
           <li><a href="/service/demolition">解体事業</a></li>
           <li><a href="/service/event">イベント・催事事業</a></li>
           <li><a href="/service/outsourcing">アウトソーシング事業</a></li>
-          <li><a href="/service/ses">SES事業</a></li>
         </ul>
       </div>
       <div class="footer-nav">
@@ -597,10 +597,10 @@ const SERVICES = {
 }
 
 const SERVICE_LIST = [
+  { slug: 'ses', label: 'SES事業', en: 'SES' },
   { slug: 'demolition', label: '解体事業', en: 'Demolition' },
   { slug: 'event', label: 'イベント・催事事業', en: 'Event' },
   { slug: 'outsourcing', label: 'アウトソーシング事業', en: 'Outsourcing' },
-  { slug: 'ses', label: 'SES事業', en: 'SES' },
 ]
 
 /* ================================================================
@@ -936,49 +936,7 @@ ${commonHeader('home')}
       </div>
     </div>
     <div class="service-grid">
-      <!-- 01 解体 -->
-      <div class="svc-card reveal">
-        <div class="svc-card-img">
-          <div class="svc-card-img-inner">
-            <img src="/static/logo-business.png" alt="解体事業" class="svc-logo-img" />
-          </div>
-        </div>
-        <div class="svc-card-body">
-          <div class="svc-card-en">01 — Demolition Business</div>
-          <div class="svc-card-title">解体事業</div>
-          <p class="svc-card-desc">内装解体を中心に、商業施設・オフィス・住宅など幅広い現場に対応。請負工事から常用作業員の手配まで柔軟に対応いたします。</p>
-          <a href="/service/demolition" class="svc-card-link">詳しく見る →</a>
-        </div>
-      </div>
-      <!-- 02 イベント -->
-      <div class="svc-card reveal">
-        <div class="svc-card-img">
-          <div class="svc-card-img-inner">
-            <img src="/static/logo-business.png" alt="イベント事業" class="svc-logo-img" />
-          </div>
-        </div>
-        <div class="svc-card-body">
-          <div class="svc-card-en">02 — Event &amp; Exhibition</div>
-          <div class="svc-card-title">イベント・催事事業</div>
-          <p class="svc-card-desc">イベント運営における人材キャスティングから当日の現場統括まで、トータルでサポートいたします。</p>
-          <a href="/service/event" class="svc-card-link">詳しく見る →</a>
-        </div>
-      </div>
-      <!-- 03 BPO -->
-      <div class="svc-card reveal">
-        <div class="svc-card-img">
-          <div class="svc-card-img-inner">
-            <img src="/static/logo-business.png" alt="アウトソーシング事業" class="svc-logo-img" />
-          </div>
-        </div>
-        <div class="svc-card-body">
-          <div class="svc-card-en">03 — Business Process Outsourcing</div>
-          <div class="svc-card-title">アウトソーシング事業</div>
-          <p class="svc-card-desc">企業様の業務負担軽減および効率化を目的とした人材支援。必要人数・稼働期間に応じた柔軟な対応が可能です。</p>
-          <a href="/service/outsourcing" class="svc-card-link">詳しく見る →</a>
-        </div>
-      </div>
-      <!-- 04 SES -->
+      <!-- 01 SES -->
       <div class="svc-card reveal">
         <div class="svc-card-img">
           <div class="svc-card-img-inner">
@@ -986,10 +944,52 @@ ${commonHeader('home')}
           </div>
         </div>
         <div class="svc-card-body">
-          <div class="svc-card-en">04 — SES / IT Solutions</div>
+          <div class="svc-card-en">01 — SES / IT Solutions</div>
           <div class="svc-card-title">SES事業</div>
           <p class="svc-card-desc">未経験人材の育成からエンジニアの技術提供まで一貫対応。企業様のIT課題解決を人材面から支援いたします。</p>
           <a href="/service/ses" class="svc-card-link">詳しく見る →</a>
+        </div>
+      </div>
+      <!-- 02 解体 -->
+      <div class="svc-card reveal">
+        <div class="svc-card-img">
+          <div class="svc-card-img-inner">
+            <img src="/static/logo-business.png" alt="解体事業" class="svc-logo-img" />
+          </div>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-en">02 — Demolition Business</div>
+          <div class="svc-card-title">解体事業</div>
+          <p class="svc-card-desc">内装解体を中心に、商業施設・オフィス・住宅など幅広い現場に対応。請負工事から常用作業員の手配まで柔軟に対応いたします。</p>
+          <a href="/service/demolition" class="svc-card-link">詳しく見る →</a>
+        </div>
+      </div>
+      <!-- 03 イベント -->
+      <div class="svc-card reveal">
+        <div class="svc-card-img">
+          <div class="svc-card-img-inner">
+            <img src="/static/logo-business.png" alt="イベント事業" class="svc-logo-img" />
+          </div>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-en">03 — Event &amp; Exhibition</div>
+          <div class="svc-card-title">イベント・催事事業</div>
+          <p class="svc-card-desc">イベント運営における人材キャスティングから当日の現場統括まで、トータルでサポートいたします。</p>
+          <a href="/service/event" class="svc-card-link">詳しく見る →</a>
+        </div>
+      </div>
+      <!-- 04 BPO -->
+      <div class="svc-card reveal">
+        <div class="svc-card-img">
+          <div class="svc-card-img-inner">
+            <img src="/static/logo-business.png" alt="アウトソーシング事業" class="svc-logo-img" />
+          </div>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-card-en">04 — Business Process Outsourcing</div>
+          <div class="svc-card-title">アウトソーシング事業</div>
+          <p class="svc-card-desc">企業様の業務負担軽減および効率化を目的とした人材支援。必要人数・稼働期間に応じた柔軟な対応が可能です。</p>
+          <a href="/service/outsourcing" class="svc-card-link">詳しく見る →</a>
         </div>
       </div>
     </div>
