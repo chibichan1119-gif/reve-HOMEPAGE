@@ -1328,6 +1328,81 @@ app.get('/reve', (c) => {
   font-size: 12px; color: var(--gray-lt); margin-top: 4px;
 }
 
+/* MVV */
+.reve-mvv {
+  background: var(--white); padding: 100px 0; position: relative; overflow: hidden;
+}
+.reve-mvv::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.05) 0%, transparent 65%); top:-150px; right:-100px; animation: orbFloat1 18s ease-in-out infinite; pointer-events:none; }
+.reve-mvv-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 40px;
+}
+.reve-mvv-label {
+  font-family: var(--font-en); font-size: 11px; font-weight: 600;
+  color: var(--orange); letter-spacing: 0.3em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.reve-mvv-heading {
+  font-family: var(--font-serif); font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 400; color: var(--gray-dk); line-height: 1.4;
+  letter-spacing: 0.04em; margin-bottom: 64px;
+}
+.reve-mvv-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+}
+.reve-mvv-card {
+  background: var(--cream); border-radius: 16px; padding: 40px 36px;
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+  transition: transform var(--trans), box-shadow var(--trans);
+}
+.reve-mvv-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+.reve-mvv-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), #c85010);
+  border-radius: 16px 16px 0 0;
+}
+.reve-mvv-card-en {
+  font-family: var(--font-en); font-size: 10px; font-weight: 700;
+  color: var(--orange); letter-spacing: 0.25em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.reve-mvv-card-title {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 400;
+  color: var(--gray-dk); letter-spacing: 0.06em;
+  margin-bottom: 4px; line-height: 1.3;
+}
+.reve-mvv-card-sub {
+  font-size: 11px; color: var(--gray-lt); margin-bottom: 28px; letter-spacing: 0.04em;
+}
+.reve-mvv-card-line {
+  width: 28px; height: 2px; background: var(--orange); border-radius: 2px;
+  margin-bottom: 24px;
+}
+.reve-mvv-card-items {
+  list-style: none; padding: 0; margin: 0;
+}
+.reve-mvv-card-items li {
+  font-size: 14px; color: var(--gray-md); line-height: 1.75;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  padding-left: 16px; position: relative;
+}
+.reve-mvv-card-items li::before {
+  content: ''; position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--orange);
+}
+.reve-mvv-card-items li:last-child { border-bottom: none; }
+
+@media (max-width: 900px) {
+  .reve-mvv-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .reve-mvv { padding: 80px 0; }
+  .reve-mvv-inner { padding: 0 24px; }
+  .reve-mvv-card { padding: 32px 24px; }
+}
+
 /* CTA */
 .reve-cta {
   background: var(--black); padding: 100px 40px; text-align: center;
@@ -1462,6 +1537,58 @@ ${commonHeader('reve')}
       </div>
     </div>
   </section>
+
+  <!-- ===== MVV ===== -->
+  <section class="reve-mvv">
+    <div class="reve-mvv-inner">
+      <div class="reve-mvv-label reveal">Mission / Vision / Value</div>
+      <h2 class="reve-mvv-heading reveal">私たちが大切にしていること</h2>
+      <div class="reve-mvv-grid">
+
+        <!-- Mission -->
+        <div class="reve-mvv-card reveal">
+          <div class="reve-mvv-card-en">Mission</div>
+          <div class="reve-mvv-card-title">使命</div>
+          <div class="reve-mvv-card-sub">私たちが果たすべき役割</div>
+          <div class="reve-mvv-card-line"></div>
+          <ul class="reve-mvv-card-items">
+            <li>レベルアップできる働く職の提供</li>
+            <li>社会に必要とされる人材育成に徹する</li>
+            <li>常に上を見て、夢を持ち成長し続ける。</li>
+          </ul>
+        </div>
+
+        <!-- Vision -->
+        <div class="reve-mvv-card reveal">
+          <div class="reve-mvv-card-en">Vision</div>
+          <div class="reve-mvv-card-title">展望</div>
+          <div class="reve-mvv-card-sub">私たちが目指す未来</div>
+          <div class="reve-mvv-card-line"></div>
+          <ul class="reve-mvv-card-items">
+            <li>格差社会を戦っていける職を作る。</li>
+            <li>今の実力より一段上の役割・収入に挑戦できる環境を用意する</li>
+            <li>格差の開く社会に置いていかれない職の提供</li>
+          </ul>
+        </div>
+
+        <!-- Value -->
+        <div class="reve-mvv-card reveal">
+          <div class="reve-mvv-card-en">Value</div>
+          <div class="reve-mvv-card-title">価値観</div>
+          <div class="reve-mvv-card-sub">私たちが共有する考え方</div>
+          <div class="reve-mvv-card-line"></div>
+          <ul class="reve-mvv-card-items">
+            <li>常に一段上の役割に挑戦する</li>
+            <li>現状維持は後退</li>
+            <li>豊かな人生、職で支える</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="reve-divider" />
 
   <!-- ===== CTA ===== -->
   <section class="reve-cta">
