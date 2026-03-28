@@ -496,7 +496,7 @@ const SERVICES = {
     ],
     achievements: [
       { num: '50+', label: '施工実績\n（件）' },
-      { num: '3', label: '対応エリア\n（都県）' },
+      { num: '4', label: '対応エリア\n一都三県' },
       { num: '100%', label: '安全施工\n達成率' },
     ],
     flow: [
@@ -524,8 +524,8 @@ const SERVICES = {
       '現場統括・リーダー人材のキャスティング',
     ],
     achievements: [
-      { num: '100+', label: '実績案件数\n（件）' },
-      { num: '20+', label: '稼働スタッフ\n（名）' },
+      { num: '300+', label: '実績案件数\n（件）' },
+      { num: '6000人', label: '登録スタッフ数\n（名）' },
       { num: '95%', label: 'リピート率\n（%）' },
     ],
     flow: [
@@ -553,7 +553,7 @@ const SERVICES = {
       'スポット対応から長期継続契約まで対応',
     ],
     achievements: [
-      { num: '30+', label: '取引企業数\n（社）' },
+      { num: '100+', label: '取引企業数\n（社）' },
       { num: '15+', label: '対応業務種別\n（種）' },
       { num: '90%', label: '継続契約率\n（%）' },
     ],
@@ -584,7 +584,7 @@ const SERVICES = {
     achievements: [
       { num: '20+', label: '育成人数\n（名）' },
       { num: '15+', label: '対応技術領域\n（種）' },
-      { num: '100%', label: '就業率\n（研修修了者）' },
+      { num: '100%', label: '就業率\n研修修了者' },
     ],
     flow: [
       { title: 'IT課題のヒアリング', desc: '必要なスキル・期間・プロジェクト内容を詳しくお聞きします。' },
