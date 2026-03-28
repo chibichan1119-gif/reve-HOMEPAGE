@@ -181,6 +181,9 @@ ul { list-style: none; }
 .svc-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 100px; }
 .svc-overview-img { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
 .svc-overview-img img { width: 100%; height: 100%; object-fit: cover; }
+.svc-overview-img-duo { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.svc-overview-img-duo .duo-img { aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; }
+.svc-overview-img-duo .duo-img img { width: 100%; height: 100%; object-fit: cover; }
 .svc-overview-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f0ebe4 0%, #e8ddd5 100%); }
 .svc-num { font-family: var(--font-en); font-size: 64px; font-weight: 700; color: var(--border); line-height: 1; margin-bottom: 16px; letter-spacing: -0.02em; }
 .svc-en { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--orange); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; }
@@ -483,6 +486,7 @@ const SERVICES = {
     en: 'Demolition Business',
     title: '解体事業',
     color: '#c8b8a8',
+    images: ['/static/demolition-1.jpg', '/static/demolition-2.jpg'],
     lead: `内装解体を中心に、商業施設・オフィス・住宅など幅広い現場に対応しております。テナント入替に伴う原状回復やオフィス移転時の解体、住宅の部分解体など、多様なニーズに応じた施工を行っております。請負工事から常用作業員の手配まで柔軟に対応し、現場規模や工程に応じた最適な体制を構築いたします。
 
 現場調査から施工計画、安全対策の徹底、工程管理まで一貫して対応し、安定した品質とスムーズな進行を実現しております。夜間作業や短期案件にも対応可能であり、スピードと丁寧さを両立した施工を強みとしております。`,
@@ -1689,10 +1693,18 @@ ${commonHeader('service')}
         <p class="svc-lead reveal" style="white-space:pre-line;">${svc.lead}</p>
         <a href="/contact" class="btn-orange reveal">この事業について問い合わせる　→</a>
       </div>
-      <div class="svc-overview-img reveal">
-        <div class="svc-overview-img-inner-styled">
-          <img src="/static/logo-business.png" alt="${svc.title}" style="max-width:80%;height:auto;object-fit:contain;" />
-        </div>
+      <div class="reveal">
+        ${(svc as any).images && (svc as any).images.length >= 2
+          ? `<div class="svc-overview-img-duo">
+              <div class="duo-img"><img src="${(svc as any).images[0]}" alt="${svc.title} 写真1" /></div>
+              <div class="duo-img"><img src="${(svc as any).images[1]}" alt="${svc.title} 写真2" /></div>
+            </div>`
+          : `<div class="svc-overview-img">
+              <div class="svc-overview-img-inner-styled">
+                <img src="/static/logo-business.png" alt="${svc.title}" style="max-width:80%;height:auto;object-fit:contain;" />
+              </div>
+            </div>`
+        }
       </div>
     </div>
 
