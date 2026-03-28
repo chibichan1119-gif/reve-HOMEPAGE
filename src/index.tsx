@@ -182,30 +182,35 @@ ul { list-style: none; }
 .svc-overview-img { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
 .svc-overview-img img { width: 100%; height: 100%; object-fit: cover; }
 /* 斜め重なり2枚画像 */
-@keyframes floatUp { 0%,100%{ transform: rotate(-4deg) translateY(0); } 50%{ transform: rotate(-4deg) translateY(-10px); } }
-@keyframes floatDown { 0%,100%{ transform: rotate(4deg) translateY(0); } 50%{ transform: rotate(4deg) translateY(10px); } }
+@keyframes duoSlideLeft { from { opacity:0; transform: rotate(-4deg) translateX(-40px); } to { opacity:1; transform: rotate(-4deg) translateX(0); } }
+@keyframes duoSlideRight { from { opacity:0; transform: rotate(4deg) translateX(40px); } to { opacity:1; transform: rotate(4deg) translateX(0); } }
 .svc-overview-img-duo {
   position: relative; width: 100%; height: 420px;
 }
 .svc-overview-img-duo .duo-img {
   position: absolute; border-radius: 14px; overflow: hidden;
   box-shadow: 0 20px 60px rgba(0,0,0,0.18);
-  transition: box-shadow 0.4s;
 }
 .svc-overview-img-duo .duo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .svc-overview-img-duo .duo-img-1 {
   width: 75%; aspect-ratio: 4/3;
   top: 0; left: 0;
-  transform: rotate(-4deg);
-  animation: floatUp 6s ease-in-out infinite;
+  opacity: 0;
+  transform: rotate(-4deg) translateX(-40px);
   z-index: 1;
 }
 .svc-overview-img-duo .duo-img-2 {
   width: 72%; aspect-ratio: 4/3;
   bottom: 0; right: 0;
-  transform: rotate(4deg);
-  animation: floatDown 7s ease-in-out infinite 1s;
+  opacity: 0;
+  transform: rotate(4deg) translateX(40px);
   z-index: 2;
+}
+.svc-overview-img-duo.duo-visible .duo-img-1 {
+  animation: duoSlideLeft 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s forwards;
+}
+.svc-overview-img-duo.duo-visible .duo-img-2 {
+  animation: duoSlideRight 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s forwards;
 }
 .svc-overview-img-duo .duo-img-1::after,
 .svc-overview-img-duo .duo-img-2::after {
@@ -474,6 +479,14 @@ const revealObs = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// duo画像 表示アニメーション
+const duoObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('duo-visible'); duoObs.unobserve(entry.target); }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.svc-overview-img-duo').forEach(el => duoObs.observe(el));
 
 // カウントアップ演出
 const countObs = new IntersectionObserver(entries => {
