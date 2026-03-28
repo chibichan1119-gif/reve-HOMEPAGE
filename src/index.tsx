@@ -479,7 +479,7 @@ document.querySelectorAll('.count-card').forEach(el => countObs.observe(el));
    ================================================================ */
 const SERVICES = {
   demolition: {
-    num: '01',
+    num: '02',
     en: 'Demolition Business',
     title: '解体事業',
     color: '#c8b8a8',
@@ -507,7 +507,7 @@ const SERVICES = {
     ],
   },
   event: {
-    num: '02',
+    num: '03',
     en: 'Event & Exhibition',
     title: 'イベント・催事事業',
     color: '#a8c0d0',
@@ -535,7 +535,7 @@ const SERVICES = {
     ],
   },
   outsourcing: {
-    num: '03',
+    num: '04',
     en: 'Business Process Outsourcing',
     title: 'アウトソーシング事業',
     color: '#c0b0d0',
@@ -563,7 +563,7 @@ const SERVICES = {
     ],
   },
   ses: {
-    num: '04',
+    num: '01',
     en: 'SES / IT Solutions',
     title: 'SES事業',
     color: '#a8d0b8',
