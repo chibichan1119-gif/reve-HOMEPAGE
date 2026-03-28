@@ -862,7 +862,7 @@ ${commonHeader('home')}
       <div class="str-card reveal">
         <div class="str-num">01 — STRENGTH</div>
         <div class="str-title">現場対応力</div>
-        <p class="str-desc">解体・イベント・BPO・SESの4事業を通じて培った現場力。どんな環境でも臨機応変に対応します。</p>
+        <p class="str-desc">SES・解体・イベント・BPOの4事業を通じて培った現場力。どんな環境でも臨機応変に対応します。</p>
       </div>
       <div class="str-card reveal">
         <div class="str-num">02 — STRENGTH</div>
