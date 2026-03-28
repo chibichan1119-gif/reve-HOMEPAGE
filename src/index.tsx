@@ -181,9 +181,46 @@ ul { list-style: none; }
 .svc-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 100px; }
 .svc-overview-img { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
 .svc-overview-img img { width: 100%; height: 100%; object-fit: cover; }
-.svc-overview-img-duo { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.svc-overview-img-duo .duo-img { aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; }
-.svc-overview-img-duo .duo-img img { width: 100%; height: 100%; object-fit: cover; }
+/* 斜め重なり2枚画像 */
+@keyframes floatUp { 0%,100%{ transform: rotate(-4deg) translateY(0); } 50%{ transform: rotate(-4deg) translateY(-10px); } }
+@keyframes floatDown { 0%,100%{ transform: rotate(4deg) translateY(0); } 50%{ transform: rotate(4deg) translateY(10px); } }
+.svc-overview-img-duo {
+  position: relative; width: 100%; height: 420px;
+}
+.svc-overview-img-duo .duo-img {
+  position: absolute; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  transition: box-shadow 0.4s;
+}
+.svc-overview-img-duo .duo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svc-overview-img-duo .duo-img-1 {
+  width: 75%; aspect-ratio: 4/3;
+  top: 0; left: 0;
+  transform: rotate(-4deg);
+  animation: floatUp 6s ease-in-out infinite;
+  z-index: 1;
+}
+.svc-overview-img-duo .duo-img-2 {
+  width: 72%; aspect-ratio: 4/3;
+  bottom: 0; right: 0;
+  transform: rotate(4deg);
+  animation: floatDown 7s ease-in-out infinite 1s;
+  z-index: 2;
+}
+.svc-overview-img-duo .duo-img-1::after,
+.svc-overview-img-duo .duo-img-2::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(229,126,63,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+@media (max-width: 900px) {
+  .svc-overview-img-duo { height: 300px; }
+  .svc-overview-img-duo .duo-img-1 { width: 72%; }
+  .svc-overview-img-duo .duo-img-2 { width: 68%; }
+}
+@media (max-width: 600px) {
+  .svc-overview-img-duo { height: 240px; }
+}
 .svc-overview-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f0ebe4 0%, #e8ddd5 100%); }
 .svc-num { font-family: var(--font-en); font-size: 64px; font-weight: 700; color: var(--border); line-height: 1; margin-bottom: 16px; letter-spacing: -0.02em; }
 .svc-en { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--orange); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; }
@@ -1696,8 +1733,8 @@ ${commonHeader('service')}
       <div class="reveal">
         ${(svc as any).images && (svc as any).images.length >= 2
           ? `<div class="svc-overview-img-duo">
-              <div class="duo-img"><img src="${(svc as any).images[0]}" alt="${svc.title} 写真1" /></div>
-              <div class="duo-img"><img src="${(svc as any).images[1]}" alt="${svc.title} 写真2" /></div>
+              <div class="duo-img duo-img-1"><img src="${(svc as any).images[0]}" alt="${svc.title} 写真1" /></div>
+              <div class="duo-img duo-img-2"><img src="${(svc as any).images[1]}" alt="${svc.title} 写真2" /></div>
             </div>`
           : `<div class="svc-overview-img">
               <div class="svc-overview-img-inner-styled">
