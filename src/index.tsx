@@ -593,6 +593,7 @@ const SERVICES = {
     en: 'Business Process Outsourcing',
     title: 'アウトソーシング事業',
     color: '#c0b0d0',
+    images: ['/static/outsourcing-1.jpg'],
     lead: `企業様の業務負担軽減および効率化を目的とした人材支援を行っております。販売・接客、事務、コールセンター、軽作業など幅広い業務に対応し、業務内容に応じた適切な人材を配置いたします。
 
 単なる人材提供にとどまらず、業務全体を踏まえた人員体制の設計や現場管理を行うことで、安定した稼働と生産性向上を実現いたします。必要人数や期間に応じた柔軟な対応が可能です。`,
@@ -1032,7 +1033,7 @@ ${commonHeader('home')}
       <div class="svc-card reveal">
         <div class="svc-card-img">
           <div class="svc-card-img-inner">
-            <img src="/static/logo-business.png" alt="アウトソーシング事業" class="svc-logo-img" />
+            <img src="/static/outsourcing-1.jpg" alt="アウトソーシング事業" style="width:100%;height:100%;object-fit:cover;" />
           </div>
         </div>
         <div class="svc-card-body">
@@ -1744,10 +1745,14 @@ ${commonHeader('service')}
         <a href="/contact" class="btn-orange reveal">この事業について問い合わせる　→</a>
       </div>
       <div class="reveal">
-        ${(svc as any).images && (svc as any).images.length >= 2
+        ${(svc as any).images && (svc as any).images.length >= 2 && (svc as any).images[0] !== (svc as any).images[1]
           ? `<div class="svc-overview-img-duo">
               <div class="duo-img duo-img-1"><img src="${(svc as any).images[0]}" alt="${svc.title} 写真1" /></div>
               <div class="duo-img duo-img-2"><img src="${(svc as any).images[1]}" alt="${svc.title} 写真2" /></div>
+            </div>`
+          : (svc as any).images && (svc as any).images.length >= 1
+          ? `<div class="svc-overview-img">
+              <img src="${(svc as any).images[0]}" alt="${svc.title}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" />
             </div>`
           : `<div class="svc-overview-img">
               <div class="svc-overview-img-inner-styled">
