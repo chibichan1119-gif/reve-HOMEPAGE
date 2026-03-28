@@ -1004,7 +1004,7 @@ ${commonHeader('home')}
       <div class="svc-card reveal">
         <div class="svc-card-img">
           <div class="svc-card-img-inner">
-            <img src="/static/logo-business.png" alt="解体事業" class="svc-logo-img" />
+            <img src="/static/demolition-top.jpg" alt="解体事業" style="width:100%;height:100%;object-fit:cover;" />
           </div>
         </div>
         <div class="svc-card-body">
