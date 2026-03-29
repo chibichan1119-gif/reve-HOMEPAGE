@@ -792,7 +792,8 @@ app.get('/', (c) => {
 .about-line { width: 36px; height: 2px; background: var(--orange); border-radius: 2px; margin-bottom: 28px; }
 .about-lead { font-size: 15px; color: var(--gray-md); line-height: 2; margin-bottom: 20px; }
 .about-en-name { font-family: var(--font-en); font-size: 13px; color: var(--gray-lt); letter-spacing: 0.1em; margin-top: 4px; }
-.about-image { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
+.about-image { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: #000; position: relative; }
+.about-image video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .about-image img { width: 100%; height: 100%; object-fit: cover; }
 .about-logo-display { padding: 40px; display: flex; align-items: center; justify-content: center; }
 .about-logo-display img { max-width: 260px; height: auto; }
@@ -973,7 +974,9 @@ ${commonHeader('home')}
       <a href="/reve" class="btn-orange reveal" style="margin-top:16px;">れーゔについて　→</a>
     </div>
     <div class="about-image reveal">
-      <img src="/static/about-photo.png" alt="株式会社れーゔ" style="width:100%;height:100%;object-fit:cover;" />
+      <video autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <source src="/static/about-bg.mp4" type="video/mp4" />
+      </video>
     </div>
   </div>
 </section>
