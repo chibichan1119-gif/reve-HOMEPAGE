@@ -1094,7 +1094,7 @@ ${commonHeader('home')}
         <tr><th>設立</th><td>2024年11月</td></tr>
         <tr><th>資本金</th><td>700万円</td></tr>
         <tr><th>所在地</th><td>〒160-0022<br />東京都新宿区新宿5丁目14-12<br />天翔オフィス603</td></tr>
-        <tr><th>事業内容</th><td>解体事業 / イベント・催事事業<br />アウトソーシング事業 / SES事業</td></tr>
+        <tr><th>事業内容</th><td>SES事業 / 解体事業 / イベント・催事事業<br />アウトソーシング事業</td></tr>
       </table>
     </div>
     <div class="reveal">
