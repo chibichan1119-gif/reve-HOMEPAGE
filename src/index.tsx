@@ -565,6 +565,7 @@ const SERVICES = {
     en: 'Event & Exhibition',
     title: 'イベント・催事事業',
     color: '#a8c0d0',
+    images: ['/static/event-1.jpg'],
     lead: `イベント運営における人材キャスティングから当日の現場統括まで、トータルでサポートいたします。受付・誘導・販売・設営撤去など各ポジションに応じたスタッフ手配に加え、現場責任者の配置により、運営全体を統括する体制を構築いたします。
 
 事前の運営設計やスタッフ管理を行い、当日の進行管理やトラブル対応まで一貫して対応いたします。短期催事から長期案件まで対応可能であり、大規模イベントから商業施設内催事まで、現場に応じた柔軟な運営を実現いたします。`,
@@ -1019,7 +1020,7 @@ ${commonHeader('home')}
       <div class="svc-card reveal">
         <div class="svc-card-img">
           <div class="svc-card-img-inner">
-            <img src="/static/logo-business.png" alt="イベント事業" class="svc-logo-img" />
+            <img src="/static/event-1.jpg" alt="イベント事業" style="width:100%;height:100%;object-fit:cover;" />
           </div>
         </div>
         <div class="svc-card-body">
