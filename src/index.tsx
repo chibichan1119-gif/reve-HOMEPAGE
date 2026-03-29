@@ -786,12 +786,12 @@ app.get('/', (c) => {
 .about { background: #000; padding: 0; position: relative; overflow: hidden; min-height: 70vh; display: flex; align-items: center; }
 .about-video-bg { position: absolute; inset: 0; z-index: 0; }
 .about-video-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.about-video-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 60%, rgba(10,5,0,0.55) 100%); z-index: 1; }
+.about-video-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.35) 60%, rgba(255,255,255,0.45) 100%); z-index: 1; }
 .about-inner { max-width: var(--max-w); margin: 0 auto; padding: 120px 40px; position: relative; z-index: 2; }
 .about-label { font-family: var(--font-en); font-size: 11px; color: var(--orange); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
-.about-title { font-family: var(--font-serif); font-size: clamp(32px,5vw,52px); font-weight: 400; color: var(--white); line-height: 1.3; margin-bottom: 16px; letter-spacing: 0.04em; }
+.about-title { font-family: var(--font-serif); font-size: clamp(32px,5vw,52px); font-weight: 400; color: var(--gray-dk); line-height: 1.3; margin-bottom: 16px; letter-spacing: 0.04em; }
 .about-line { width: 36px; height: 2px; background: var(--orange); border-radius: 2px; margin-bottom: 28px; }
-.about-lead { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 2; margin-bottom: 20px; max-width: 560px; }
+.about-lead { font-size: 15px; color: rgba(30,20,10,0.75); line-height: 2; margin-bottom: 20px; max-width: 560px; }
 .about-en-name { font-family: var(--font-en); font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; margin-top: 4px; }
 .about-image { display: none; }
 .about-logo-display { display: none; }
