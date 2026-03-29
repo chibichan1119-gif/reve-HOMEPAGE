@@ -783,20 +783,18 @@ app.get('/', (c) => {
 @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
 /* ── ABOUT ── */
-.about { background: var(--white); padding: 112px 0; position: relative; overflow: hidden; }
-.about::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.05) 0%, transparent 65%); top:-150px; right:-100px; animation: orbFloat1 18s ease-in-out infinite; pointer-events:none; }
-.about::after { content:''; position:absolute; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.04) 0%, transparent 65%); bottom:-100px; left:-80px; animation: orbFloat3 22s ease-in-out infinite; pointer-events:none; }
-.about-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about { background: #000; padding: 0; position: relative; overflow: hidden; min-height: 70vh; display: flex; align-items: center; }
+.about-video-bg { position: absolute; inset: 0; z-index: 0; }
+.about-video-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-video-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 60%, rgba(10,5,0,0.55) 100%); z-index: 1; }
+.about-inner { max-width: var(--max-w); margin: 0 auto; padding: 120px 40px; position: relative; z-index: 2; }
 .about-label { font-family: var(--font-en); font-size: 11px; color: var(--orange); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
-.about-title { font-family: var(--font-serif); font-size: 36px; font-weight: 400; color: var(--gray-dk); line-height: 1.3; margin-bottom: 16px; letter-spacing: 0.04em; }
+.about-title { font-family: var(--font-serif); font-size: clamp(32px,5vw,52px); font-weight: 400; color: var(--white); line-height: 1.3; margin-bottom: 16px; letter-spacing: 0.04em; }
 .about-line { width: 36px; height: 2px; background: var(--orange); border-radius: 2px; margin-bottom: 28px; }
-.about-lead { font-size: 15px; color: var(--gray-md); line-height: 2; margin-bottom: 20px; }
-.about-en-name { font-family: var(--font-en); font-size: 13px; color: var(--gray-lt); letter-spacing: 0.1em; margin-top: 4px; }
-.about-image { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: #000; position: relative; }
-.about-image video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.about-image img { width: 100%; height: 100%; object-fit: cover; }
-.about-logo-display { padding: 40px; display: flex; align-items: center; justify-content: center; }
-.about-logo-display img { max-width: 260px; height: auto; }
+.about-lead { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 2; margin-bottom: 20px; max-width: 560px; }
+.about-en-name { font-family: var(--font-en); font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; margin-top: 4px; }
+.about-image { display: none; }
+.about-logo-display { display: none; }
 
 /* ── SERVICE ── */
 .service { background: var(--cream); padding: 112px 0; position: relative; overflow: hidden; }
@@ -957,27 +955,26 @@ ${commonHeader('home')}
 
 <!-- ===== ABOUT ===== -->
 <section class="about" id="about">
+  <div class="about-video-bg">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="/static/about-bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="about-video-overlay"></div>
   <div class="about-inner">
-    <div>
-      <div class="about-label reveal">About Us</div>
-      <h2 class="about-title reveal">夢を、仕事に。<br />仕事を、夢に。</h2>
-      <div class="about-line reveal"></div>
-      <p class="about-lead reveal">
-        「rêve（レーヴ）」はフランス語で「夢」を意味します。<br />
-        私たちは、働くすべての人が夢を持ち、<br />
-        その夢を叶えるための選択肢を増やすことを使命としています。
-      </p>
-      <p class="about-lead reveal">
-        SES・解体・イベント・アウトソーシングの4事業を通じて、<br />
-        人と企業の可能性を最大限に引き出します。
-      </p>
-      <a href="/reve" class="btn-orange reveal" style="margin-top:16px;">れーゔについて　→</a>
-    </div>
-    <div class="about-image reveal">
-      <video autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;display:block;">
-        <source src="/static/about-bg.mp4" type="video/mp4" />
-      </video>
-    </div>
+    <div class="about-label reveal">About Us</div>
+    <h2 class="about-title reveal">夢を、仕事に。<br />仕事を、夢に。</h2>
+    <div class="about-line reveal"></div>
+    <p class="about-lead reveal">
+      「rêve（レーヴ）」はフランス語で「夢」を意味します。<br />
+      私たちは、働くすべての人が夢を持ち、<br />
+      その夢を叶えるための選択肢を増やすことを使命としています。
+    </p>
+    <p class="about-lead reveal">
+      SES・解体・イベント・アウトソーシングの4事業を通じて、<br />
+      人と企業の可能性を最大限に引き出します。
+    </p>
+    <a href="/reve" class="btn-orange reveal" style="margin-top:16px;">れーゔについて　→</a>
   </div>
 </section>
 
