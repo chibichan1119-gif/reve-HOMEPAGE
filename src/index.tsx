@@ -819,12 +819,12 @@ app.get('/', (c) => {
 .recruit { background: var(--white); padding: 112px 0; position: relative; overflow: hidden; }
 .recruit::before { content:''; position:absolute; width:550px; height:550px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.05) 0%, transparent 65%); bottom:-120px; right:-100px; animation: orbFloat3 19s ease-in-out infinite; pointer-events:none; }
 .recruit::after { content:''; position:absolute; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(229,126,63,0.04) 0%, transparent 65%); top:-60px; left:20%; animation: orbFloat2 25s ease-in-out infinite; pointer-events:none; }
-.recruit-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.recruit-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; }
 .recruit-label { font-family: var(--font-en); font-size: 11px; color: var(--orange); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
 .recruit-title { font-family: var(--font-serif); font-size: 36px; font-weight: 400; color: var(--gray-dk); line-height: 1.3; margin-bottom: 16px; letter-spacing: 0.04em; }
 .recruit-line { width: 36px; height: 2px; background: var(--orange); border-radius: 2px; margin-bottom: 28px; }
 .recruit-desc { font-size: 15px; color: var(--gray-md); line-height: 2; margin-bottom: 36px; }
-.recruit-image { width: 100%; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; background: transparent; }
+.recruit-image { width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: transparent; box-shadow: 0 16px 48px rgba(0,0,0,0.12); }
 .recruit-image img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── CTA ── */
@@ -1066,7 +1066,7 @@ ${commonHeader('home')}
     </div>
     <div class="reveal">
       <div class="recruit-image">
-        <img src="/static/recruit-photo.png" alt="採用情報" loading="lazy" />
+        <img src="/static/recruit-photo.jpg" alt="採用情報" loading="lazy" />
       </div>
     </div>
   </div>
